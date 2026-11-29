@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T17:20:16.077Z",
+  "updatedAt": "2026-11-29T08:16:12.358Z",
   "cutoff": "2026-07-01",
   "records": [
     {
@@ -2811,11 +2811,11 @@
     }
   ],
   "status": {
-    "updatedAt": "2026-11-28T17:20:16.077Z",
+    "updatedAt": "2026-11-29T08:16:12.358Z",
     "cutoff": "2026-07-01",
     "configuredSources": 15,
-    "successfulSources": 12,
-    "failedSources": 3,
+    "successfulSources": 7,
+    "failedSources": 8,
     "discoveredRecords": 30,
     "discoveredHistoryRecords": 106,
     "results": [
@@ -2831,13 +2831,15 @@
       },
       {
         "school": "中国传媒大学",
-        "ok": true,
-        "found": 9
+        "ok": false,
+        "error": "fetch failed · ETIMEDOUT",
+        "preserved": 1
       },
       {
         "school": "鲁迅美术学院",
-        "ok": true,
-        "found": 13
+        "ok": false,
+        "error": "fetch failed · ETIMEDOUT",
+        "preserved": 5
       },
       {
         "school": "湖北美术学院",
@@ -2846,8 +2848,9 @@
       },
       {
         "school": "西安美术学院",
-        "ok": true,
-        "found": 17
+        "ok": false,
+        "error": "fetch failed · ETIMEDOUT",
+        "preserved": 4
       },
       {
         "school": "北京服装学院",
@@ -2879,8 +2882,9 @@
       },
       {
         "school": "中国美术学院",
-        "ok": true,
-        "found": 10
+        "ok": false,
+        "error": "fetch failed · EAI_AGAIN · getaddrinfo EAI_AGAIN zb.caa.edu.cn",
+        "preserved": 1
       },
       {
         "school": "清华大学美术学院",
@@ -2889,8 +2893,9 @@
       },
       {
         "school": "天津美术学院",
-        "ok": true,
-        "found": 9
+        "ok": false,
+        "error": "fetch failed · ETIMEDOUT",
+        "preserved": 6
       },
       {
         "school": "广州美术学院",
