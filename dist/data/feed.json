@@ -1,7 +1,35 @@
 {
-  "updatedAt": "2026-11-29T17:04:46.289Z",
+  "updatedAt": "2026-11-30T09:24:07.187Z",
   "cutoff": "2026-07-01",
   "records": [
+    {
+      "date": "2026-11-30",
+      "school": "广州美术学院",
+      "type": "policy",
+      "scope": "pending",
+      "important": false,
+      "title": "广州美术学院关于2027年普通本科招生校考专业考试大纲的公告 2026-11-30",
+      "summary": "页面涉及：美术与设计、美术学、绘画、中国画、雕塑、视觉传达、环境设计、产品设计、数字媒体艺术、工艺美术、服装与服饰设计、动画；辽宁适用范围待复核。本条由规则自动发现，请以官方原文为准。",
+      "majors": [
+        "美术与设计",
+        "美术学",
+        "绘画",
+        "中国画",
+        "雕塑",
+        "视觉传达",
+        "环境设计",
+        "产品设计",
+        "数字媒体艺术",
+        "工艺美术",
+        "服装与服饰设计",
+        "动画"
+      ],
+      "url": "https://zs.gzarts.edu.cn/info/1037/4929.htm",
+      "source": "广州美术学院招生考试中心",
+      "verified": false,
+      "automated": true,
+      "id": "39b60db80b60400a985e"
+    },
     {
       "date": "2026-11-06",
       "school": "中国美术学院",
@@ -612,6 +640,34 @@
     }
   ],
   "historyRecords": [
+    {
+      "date": "2026-11-30",
+      "school": "广州美术学院",
+      "type": "policy",
+      "scope": "pending",
+      "important": false,
+      "title": "广州美术学院关于2027年普通本科招生校考专业考试大纲的公告 2026-11-30",
+      "summary": "页面涉及：美术与设计、美术学、绘画、中国画、雕塑、视觉传达、环境设计、产品设计、数字媒体艺术、工艺美术、服装与服饰设计、动画；辽宁适用范围待复核。本条由规则自动发现，请以官方原文为准。",
+      "majors": [
+        "美术与设计",
+        "美术学",
+        "绘画",
+        "中国画",
+        "雕塑",
+        "视觉传达",
+        "环境设计",
+        "产品设计",
+        "数字媒体艺术",
+        "工艺美术",
+        "服装与服饰设计",
+        "动画"
+      ],
+      "url": "https://zs.gzarts.edu.cn/info/1037/4929.htm",
+      "source": "广州美术学院招生考试中心",
+      "verified": false,
+      "automated": true,
+      "id": "39b60db80b60400a985e"
+    },
     {
       "date": "2026-11-06",
       "school": "中国美术学院",
@@ -1829,15 +1885,13 @@
     {
       "date": "2026-01-30",
       "school": "清华大学美术学院",
-      "type": "policy",
-      "scope": "national",
+      "type": "notice",
+      "scope": "pending",
       "important": false,
       "title": "招生简章 2026.01.30 清华大学2026年艺术类专业（美术学院）本科招生简章",
-      "summary": "页面涉及：美术与设计、美术学、设计学类；内容属于全国性信息。本条由规则自动发现，请以官方原文为准。",
+      "summary": "页面涉及：美术学；辽宁适用范围待复核。本条由规则自动发现，请以官方原文为准。",
       "majors": [
-        "美术与设计",
-        "美术学",
-        "设计学类"
+        "美术学"
       ],
       "url": "https://www.join-tsinghua.edu.cn/info/1009/2146.htm",
       "source": "清华大学美术学院",
@@ -2811,19 +2865,18 @@
     }
   ],
   "status": {
-    "updatedAt": "2026-11-29T17:04:46.289Z",
+    "updatedAt": "2026-11-30T09:24:07.187Z",
     "cutoff": "2026-07-01",
     "configuredSources": 15,
     "successfulSources": 9,
     "failedSources": 6,
-    "discoveredRecords": 30,
-    "discoveredHistoryRecords": 106,
+    "discoveredRecords": 31,
+    "discoveredHistoryRecords": 107,
     "results": [
       {
         "school": "上海戏剧学院",
-        "ok": false,
-        "error": "fetch failed · ETIMEDOUT",
-        "preserved": 0
+        "ok": true,
+        "found": 0
       },
       {
         "school": "中央民族大学",
@@ -2837,8 +2890,9 @@
       },
       {
         "school": "鲁迅美术学院",
-        "ok": true,
-        "found": 13
+        "ok": false,
+        "error": "fetch failed · ETIMEDOUT",
+        "preserved": 5
       },
       {
         "school": "湖北美术学院",
@@ -2881,19 +2935,19 @@
       {
         "school": "中国美术学院",
         "ok": false,
-        "error": "fetch failed · ETIMEDOUT",
+        "error": "fetch failed · EAI_AGAIN · getaddrinfo EAI_AGAIN zb.caa.edu.cn",
         "preserved": 1
       },
       {
         "school": "清华大学美术学院",
-        "ok": false,
-        "error": "fetch failed · ETIMEDOUT",
-        "preserved": 0
+        "ok": true,
+        "found": 3
       },
       {
         "school": "天津美术学院",
-        "ok": true,
-        "found": 9
+        "ok": false,
+        "error": "fetch failed · ETIMEDOUT",
+        "preserved": 6
       },
       {
         "school": "广州美术学院",
