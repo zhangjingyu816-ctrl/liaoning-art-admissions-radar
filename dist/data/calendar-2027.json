@@ -1,7 +1,7 @@
 {
   "version": 1,
   "season": 2027,
-  "updatedAt": "2026-11-15T15:25:22.101Z",
+  "updatedAt": "2026-11-30T12:10:20.140Z",
   "schools": [
     {
       "id": "lumei",
@@ -33,9 +33,9 @@
       "id": "guangzhou-art",
       "name": "广州美术学院",
       "sourceUrl": "https://zs.gzarts.edu.cn/zsdl1/bkszs.htm",
-      "noticeUrl": "https://zs.gzarts.edu.cn/info/1037/4899.htm",
-      "noticeTitle": "广州美术学院2027年本科招生专业省统考科类对应要求",
-      "publishedAt": "2026-10-10"
+      "noticeUrl": "https://zs.gzarts.edu.cn/info/1037/4929.htm",
+      "noticeTitle": "广州美术学院关于2027年普通本科招生校考专业考试大纲的公告 2026-11-30",
+      "publishedAt": "2026-11-30"
     },
     {
       "id": "tianjin-art",
