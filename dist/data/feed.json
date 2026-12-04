@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T22:21:15.197Z",
+  "updatedAt": "2026-12-04T01:42:09.789Z",
   "cutoff": "2026-07-01",
   "records": [
     {
@@ -2867,7 +2867,7 @@
     }
   ],
   "status": {
-    "updatedAt": "2026-12-02T22:21:15.197Z",
+    "updatedAt": "2026-12-04T01:42:09.789Z",
     "cutoff": "2026-07-01",
     "configuredSources": 15,
     "successfulSources": 12,
