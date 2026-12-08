@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T23:09:06.581Z",
+  "updatedAt": "2026-12-08T11:36:40.465Z",
   "cutoff": "2026-07-01",
   "records": [
     {
@@ -2867,11 +2867,11 @@
     }
   ],
   "status": {
-    "updatedAt": "2026-12-07T23:09:06.581Z",
+    "updatedAt": "2026-12-08T11:36:40.465Z",
     "cutoff": "2026-07-01",
     "configuredSources": 15,
-    "successfulSources": 12,
-    "failedSources": 3,
+    "successfulSources": 11,
+    "failedSources": 4,
     "discoveredRecords": 31,
     "discoveredHistoryRecords": 107,
     "results": [
@@ -2902,8 +2902,9 @@
       },
       {
         "school": "西安美术学院",
-        "ok": true,
-        "found": 17
+        "ok": false,
+        "error": "fetch failed · ETIMEDOUT",
+        "preserved": 4
       },
       {
         "school": "北京服装学院",
@@ -2929,7 +2930,7 @@
       {
         "school": "中央美术学院",
         "ok": false,
-        "error": "fetch failed · UNABLE_TO_VERIFY_LEAF_SIGNATURE · unable to verify the first certificate",
+        "error": "fetch failed · UND_ERR_CONNECT_TIMEOUT · Connect Timeout Error (attempted address: www.cafa.edu.cn:80, timeout: 10000ms)",
         "preserved": 0
       },
       {
