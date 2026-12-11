@@ -1,7 +1,7 @@
 {
   "version": 1,
   "season": 2027,
-  "updatedAt": "2026-11-30T12:10:20.140Z",
+  "updatedAt": "2026-12-11T01:54:25.868Z",
   "schools": [
     {
       "id": "lumei",
@@ -81,9 +81,9 @@
       "id": "beijing-printing",
       "name": "北京印刷学院",
       "sourceUrl": "https://zhaosheng.bigc.edu.cn/zsxx/zszx/zsdt/index.htm",
-      "noticeUrl": "https://zhaosheng.bigc.edu.cn/zsxx/zszx/zsdt/15cb2b7a5b924aea8f17371d558c741c.htm",
-      "noticeTitle": "北京印刷学院2027年艺术类拟招生专业与省统考科类对应要求",
-      "publishedAt": "2026-09-30"
+      "noticeUrl": "https://zhaosheng.bigc.edu.cn/zsxx/zszx/zsdt/f0044bfc615e4301884a80bbd57a6999.htm",
+      "noticeTitle": "北京印刷学院 2027年艺术类校考考试大纲",
+      "publishedAt": "2026-12-08"
     },
     {
       "id": "beijing-film",
