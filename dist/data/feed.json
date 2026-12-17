@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T06:51:46.267Z",
+  "updatedAt": "2026-12-17T13:57:56.398Z",
   "cutoff": "2026-07-01",
   "records": [
     {
@@ -2867,11 +2867,11 @@
     }
   ],
   "status": {
-    "updatedAt": "2026-12-17T06:51:46.267Z",
+    "updatedAt": "2026-12-17T13:57:56.398Z",
     "cutoff": "2026-07-01",
     "configuredSources": 15,
-    "successfulSources": 7,
-    "failedSources": 8,
+    "successfulSources": 6,
+    "failedSources": 9,
     "discoveredRecords": 31,
     "discoveredHistoryRecords": 107,
     "results": [
@@ -2887,8 +2887,9 @@
       },
       {
         "school": "中国传媒大学",
-        "ok": true,
-        "found": 8
+        "ok": false,
+        "error": "fetch failed · ETIMEDOUT",
+        "preserved": 1
       },
       {
         "school": "鲁迅美术学院",
