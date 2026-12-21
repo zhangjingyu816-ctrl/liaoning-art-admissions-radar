@@ -1,7 +1,7 @@
 {
   "version": 1,
   "season": 2027,
-  "updatedAt": "2026-12-11T01:54:25.868Z",
+  "updatedAt": "2026-12-21T16:01:44.622Z",
   "schools": [
     {
       "id": "lumei",
@@ -49,9 +49,9 @@
       "id": "sichuan-art",
       "name": "四川美术学院",
       "sourceUrl": "https://www.scfai.edu.cn/zsb/bkzs.htm",
-      "noticeUrl": "https://www.scfai.edu.cn/zsb/info/1002/4816.htm",
-      "noticeTitle": "四川美术学院2027年本科校考考试说明",
-      "publishedAt": "2026-10-14"
+      "noticeUrl": "https://www.scfai.edu.cn/zsb/info/1002/4866.htm",
+      "noticeTitle": "四川美术学院2027年全日制普通本科招生简章-四川美术学院招生处",
+      "publishedAt": "2026-12-21"
     },
     {
       "id": "hubei-art",
