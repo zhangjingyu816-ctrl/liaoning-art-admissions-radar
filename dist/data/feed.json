@@ -1,7 +1,58 @@
 {
-  "updatedAt": "2026-12-23T06:52:10.680Z",
+  "updatedAt": "2026-12-24T07:00:06.487Z",
   "cutoff": "2026-07-01",
   "records": [
+    {
+      "date": "2026-12-23",
+      "school": "广州美术学院",
+      "type": "policy",
+      "scope": "pending",
+      "important": false,
+      "title": "广州美术学院2027年招收香港中学文凭考试学生招生章程 2026-12-23",
+      "summary": "页面涉及：美术学、绘画、中国画、雕塑、视觉传达、环境设计、产品设计、数字媒体艺术、工艺美术、服装与服饰设计、公共艺术、摄影；辽宁适用范围待复核。本条由规则自动发现，请以官方原文为准。",
+      "majors": [
+        "美术学",
+        "绘画",
+        "中国画",
+        "雕塑",
+        "视觉传达",
+        "环境设计",
+        "产品设计",
+        "数字媒体艺术",
+        "工艺美术",
+        "服装与服饰设计",
+        "公共艺术",
+        "摄影"
+      ],
+      "url": "https://zs.gzarts.edu.cn/info/1037/4969.htm",
+      "source": "广州美术学院招生考试中心",
+      "verified": false,
+      "automated": true,
+      "id": "009f4ac1550c99a2ede7"
+    },
+    {
+      "date": "2026-12-23",
+      "school": "西安美术学院",
+      "type": "policy",
+      "scope": "pending",
+      "important": false,
+      "title": "西安美术学院2027年本科招生专业校考考试大纲公告",
+      "summary": "页面涉及：美术与设计、美术学、绘画、中国画、雕塑、工艺美术、动画；辽宁适用范围待复核。本条由规则自动发现，请以官方原文为准。",
+      "majors": [
+        "美术与设计",
+        "美术学",
+        "绘画",
+        "中国画",
+        "雕塑",
+        "工艺美术",
+        "动画"
+      ],
+      "url": "https://zhshch.xafa.edu.cn/info/1014/4906.htm",
+      "source": "西安美术学院招生信息网",
+      "verified": false,
+      "automated": true,
+      "id": "fc7553f119f2f0e39d50"
+    },
     {
       "date": "2026-12-19",
       "school": "天津美术学院",
@@ -490,34 +541,6 @@
       "id": "72932f6823834b114978"
     },
     {
-      "date": "2026-07-24",
-      "school": "西安美术学院",
-      "type": "score",
-      "scope": "liaoning",
-      "important": false,
-      "title": "西安美术学院2026年本科招生艺术提前批统考类专业...",
-      "summary": "页面涉及：美术学、中国画、雕塑、视觉传达、环境设计、产品设计、数字媒体艺术、工艺美术、服装与服饰设计、公共艺术、摄影、动画；正文提及辽宁。本条由规则自动发现，请以官方原文为准。",
-      "majors": [
-        "美术学",
-        "中国画",
-        "雕塑",
-        "视觉传达",
-        "环境设计",
-        "产品设计",
-        "数字媒体艺术",
-        "工艺美术",
-        "服装与服饰设计",
-        "公共艺术",
-        "摄影",
-        "动画"
-      ],
-      "url": "https://zhshch.xafa.edu.cn/info/1014/4716.htm",
-      "source": "西安美术学院招生信息网",
-      "verified": false,
-      "automated": true,
-      "id": "74491247479e3540afbe"
-    },
-    {
       "date": "2026-07-22",
       "school": "天津美术学院",
       "type": "score",
@@ -657,6 +680,57 @@
     }
   ],
   "historyRecords": [
+    {
+      "date": "2026-12-23",
+      "school": "广州美术学院",
+      "type": "policy",
+      "scope": "pending",
+      "important": false,
+      "title": "广州美术学院2027年招收香港中学文凭考试学生招生章程 2026-12-23",
+      "summary": "页面涉及：美术学、绘画、中国画、雕塑、视觉传达、环境设计、产品设计、数字媒体艺术、工艺美术、服装与服饰设计、公共艺术、摄影；辽宁适用范围待复核。本条由规则自动发现，请以官方原文为准。",
+      "majors": [
+        "美术学",
+        "绘画",
+        "中国画",
+        "雕塑",
+        "视觉传达",
+        "环境设计",
+        "产品设计",
+        "数字媒体艺术",
+        "工艺美术",
+        "服装与服饰设计",
+        "公共艺术",
+        "摄影"
+      ],
+      "url": "https://zs.gzarts.edu.cn/info/1037/4969.htm",
+      "source": "广州美术学院招生考试中心",
+      "verified": false,
+      "automated": true,
+      "id": "009f4ac1550c99a2ede7"
+    },
+    {
+      "date": "2026-12-23",
+      "school": "西安美术学院",
+      "type": "policy",
+      "scope": "pending",
+      "important": false,
+      "title": "西安美术学院2027年本科招生专业校考考试大纲公告",
+      "summary": "页面涉及：美术与设计、美术学、绘画、中国画、雕塑、工艺美术、动画；辽宁适用范围待复核。本条由规则自动发现，请以官方原文为准。",
+      "majors": [
+        "美术与设计",
+        "美术学",
+        "绘画",
+        "中国画",
+        "雕塑",
+        "工艺美术",
+        "动画"
+      ],
+      "url": "https://zhshch.xafa.edu.cn/info/1014/4906.htm",
+      "source": "西安美术学院招生信息网",
+      "verified": false,
+      "automated": true,
+      "id": "fc7553f119f2f0e39d50"
+    },
     {
       "date": "2026-12-19",
       "school": "天津美术学院",
@@ -2901,13 +2975,13 @@
     }
   ],
   "status": {
-    "updatedAt": "2026-12-23T06:52:10.680Z",
+    "updatedAt": "2026-12-24T07:00:06.487Z",
     "cutoff": "2026-07-01",
     "configuredSources": 15,
-    "successfulSources": 7,
-    "failedSources": 8,
-    "discoveredRecords": 32,
-    "discoveredHistoryRecords": 108,
+    "successfulSources": 10,
+    "failedSources": 5,
+    "discoveredRecords": 33,
+    "discoveredHistoryRecords": 110,
     "results": [
       {
         "school": "上海戏剧学院",
@@ -2926,9 +3000,8 @@
       },
       {
         "school": "鲁迅美术学院",
-        "ok": false,
-        "error": "fetch failed · ETIMEDOUT",
-        "preserved": 5
+        "ok": true,
+        "found": 13
       },
       {
         "school": "湖北美术学院",
@@ -2937,9 +3010,8 @@
       },
       {
         "school": "西安美术学院",
-        "ok": false,
-        "error": "fetch failed · ETIMEDOUT",
-        "preserved": 4
+        "ok": true,
+        "found": 17
       },
       {
         "school": "北京服装学院",
@@ -2972,7 +3044,7 @@
       {
         "school": "中国美术学院",
         "ok": false,
-        "error": "fetch failed · EAI_AGAIN · getaddrinfo EAI_AGAIN zb.caa.edu.cn",
+        "error": "fetch failed · ETIMEDOUT",
         "preserved": 1
       },
       {
@@ -2983,9 +3055,8 @@
       },
       {
         "school": "天津美术学院",
-        "ok": false,
-        "error": "fetch failed · ETIMEDOUT",
-        "preserved": 7
+        "ok": true,
+        "found": 9
       },
       {
         "school": "广州美术学院",
