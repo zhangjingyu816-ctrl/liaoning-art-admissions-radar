@@ -1,15 +1,15 @@
 {
   "version": 1,
   "season": 2027,
-  "updatedAt": "2026-12-24T17:24:53.071Z",
+  "updatedAt": "2026-12-26T20:01:23.063Z",
   "schools": [
     {
       "id": "lumei",
       "name": "鲁迅美术学院",
       "sourceUrl": "https://www.lumei.edu.cn/zsjy/bkszs.htm",
-      "noticeUrl": "https://www.lumei.edu.cn/info/1207/65975.htm",
-      "noticeTitle": "鲁迅美术学院2027年本科招生校考考试说明",
-      "publishedAt": "2026-10-28"
+      "noticeUrl": "https://www.lumei.edu.cn/info/1207/67115.htm",
+      "noticeTitle": "鲁迅美术学院2027年本科招生简章-鲁迅美术学院",
+      "publishedAt": "2026-12-26"
     },
     {
       "id": "cafa",
