@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T15:00:19.065Z",
+  "updatedAt": "2026-12-26T06:57:44.817Z",
   "cutoff": "2026-07-01",
   "records": [
     {
@@ -2975,11 +2975,11 @@
     }
   ],
   "status": {
-    "updatedAt": "2026-12-25T15:00:19.065Z",
+    "updatedAt": "2026-12-26T06:57:44.817Z",
     "cutoff": "2026-07-01",
     "configuredSources": 15,
-    "successfulSources": 9,
-    "failedSources": 6,
+    "successfulSources": 11,
+    "failedSources": 4,
     "discoveredRecords": 33,
     "discoveredHistoryRecords": 110,
     "results": [
@@ -3015,9 +3015,8 @@
       },
       {
         "school": "北京服装学院",
-        "ok": false,
-        "error": "fetch failed · ETIMEDOUT",
-        "preserved": 0
+        "ok": true,
+        "found": 0
       },
       {
         "school": "四川美术学院",
@@ -3044,9 +3043,8 @@
       },
       {
         "school": "中国美术学院",
-        "ok": false,
-        "error": "fetch failed · ETIMEDOUT",
-        "preserved": 1
+        "ok": true,
+        "found": 10
       },
       {
         "school": "清华大学美术学院",
