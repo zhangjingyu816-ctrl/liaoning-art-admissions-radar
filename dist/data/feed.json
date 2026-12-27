@@ -1,7 +1,35 @@
 {
-  "updatedAt": "2026-12-27T06:49:21.951Z",
+  "updatedAt": "2026-12-27T14:11:32.750Z",
   "cutoff": "2026-07-01",
   "records": [
+    {
+      "date": "2026-12-26",
+      "school": "鲁迅美术学院",
+      "type": "policy",
+      "scope": "liaoning",
+      "important": false,
+      "title": "鲁迅美术学院2027年本科招生简章 2026.12.26",
+      "summary": "页面涉及：美术与设计、美术学、绘画、中国画、雕塑、视觉传达、环境设计、产品设计、数字媒体艺术、工艺美术、服装与服饰设计、公共艺术；正文提及辽宁。本条由规则自动发现，请以官方原文为准。",
+      "majors": [
+        "美术与设计",
+        "美术学",
+        "绘画",
+        "中国画",
+        "雕塑",
+        "视觉传达",
+        "环境设计",
+        "产品设计",
+        "数字媒体艺术",
+        "工艺美术",
+        "服装与服饰设计",
+        "公共艺术"
+      ],
+      "url": "https://www.lumei.edu.cn/info/1207/67115.htm",
+      "source": "鲁迅美术学院招生就业处",
+      "verified": false,
+      "automated": true,
+      "id": "b3cb187a9e9d92ccf0e6"
+    },
     {
       "date": "2026-12-23",
       "school": "广州美术学院",
@@ -680,6 +708,34 @@
     }
   ],
   "historyRecords": [
+    {
+      "date": "2026-12-26",
+      "school": "鲁迅美术学院",
+      "type": "policy",
+      "scope": "liaoning",
+      "important": false,
+      "title": "鲁迅美术学院2027年本科招生简章 2026.12.26",
+      "summary": "页面涉及：美术与设计、美术学、绘画、中国画、雕塑、视觉传达、环境设计、产品设计、数字媒体艺术、工艺美术、服装与服饰设计、公共艺术；正文提及辽宁。本条由规则自动发现，请以官方原文为准。",
+      "majors": [
+        "美术与设计",
+        "美术学",
+        "绘画",
+        "中国画",
+        "雕塑",
+        "视觉传达",
+        "环境设计",
+        "产品设计",
+        "数字媒体艺术",
+        "工艺美术",
+        "服装与服饰设计",
+        "公共艺术"
+      ],
+      "url": "https://www.lumei.edu.cn/info/1207/67115.htm",
+      "source": "鲁迅美术学院招生就业处",
+      "verified": false,
+      "automated": true,
+      "id": "b3cb187a9e9d92ccf0e6"
+    },
     {
       "date": "2026-12-23",
       "school": "广州美术学院",
@@ -2974,19 +3030,18 @@
     }
   ],
   "status": {
-    "updatedAt": "2026-12-27T06:49:21.951Z",
+    "updatedAt": "2026-12-27T14:11:32.750Z",
     "cutoff": "2026-07-01",
     "configuredSources": 15,
-    "successfulSources": 8,
-    "failedSources": 7,
-    "discoveredRecords": 33,
-    "discoveredHistoryRecords": 110,
+    "successfulSources": 11,
+    "failedSources": 4,
+    "discoveredRecords": 34,
+    "discoveredHistoryRecords": 111,
     "results": [
       {
         "school": "上海戏剧学院",
-        "ok": false,
-        "error": "fetch failed · ETIMEDOUT",
-        "preserved": 0
+        "ok": true,
+        "found": 0
       },
       {
         "school": "中央民族大学",
@@ -3000,9 +3055,8 @@
       },
       {
         "school": "鲁迅美术学院",
-        "ok": false,
-        "error": "fetch failed · ETIMEDOUT",
-        "preserved": 5
+        "ok": true,
+        "found": 14
       },
       {
         "school": "湖北美术学院",
@@ -3011,9 +3065,8 @@
       },
       {
         "school": "西安美术学院",
-        "ok": false,
-        "error": "fetch failed · ETIMEDOUT",
-        "preserved": 4
+        "ok": true,
+        "found": 17
       },
       {
         "school": "北京服装学院",
