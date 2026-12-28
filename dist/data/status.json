@@ -1,17 +1,16 @@
 {
-  "updatedAt": "2026-12-28T07:41:16.513Z",
+  "updatedAt": "2026-12-28T18:28:28.330Z",
   "cutoff": "2026-07-01",
   "configuredSources": 15,
-  "successfulSources": 4,
-  "failedSources": 11,
+  "successfulSources": 13,
+  "failedSources": 2,
   "discoveredRecords": 34,
   "discoveredHistoryRecords": 112,
   "results": [
     {
       "school": "上海戏剧学院",
-      "ok": false,
-      "error": "fetch failed · ETIMEDOUT",
-      "preserved": 0
+      "ok": true,
+      "found": 0
     },
     {
       "school": "中央民族大学",
@@ -20,15 +19,13 @@
     },
     {
       "school": "中国传媒大学",
-      "ok": false,
-      "error": "fetch failed · ETIMEDOUT",
-      "preserved": 1
+      "ok": true,
+      "found": 9
     },
     {
       "school": "鲁迅美术学院",
-      "ok": false,
-      "error": "fetch failed · ETIMEDOUT",
-      "preserved": 6
+      "ok": true,
+      "found": 14
     },
     {
       "school": "湖北美术学院",
@@ -37,15 +34,13 @@
     },
     {
       "school": "西安美术学院",
-      "ok": false,
-      "error": "fetch failed · ETIMEDOUT",
-      "preserved": 4
+      "ok": true,
+      "found": 17
     },
     {
       "school": "北京服装学院",
-      "ok": false,
-      "error": "fetch failed · ETIMEDOUT",
-      "preserved": 0
+      "ok": true,
+      "found": 0
     },
     {
       "school": "四川美术学院",
@@ -54,9 +49,8 @@
     },
     {
       "school": "上海大学",
-      "ok": false,
-      "error": "fetch failed · ETIMEDOUT",
-      "preserved": 2
+      "ok": true,
+      "found": 2
     },
     {
       "school": "广西师范大学",
@@ -72,21 +66,18 @@
     },
     {
       "school": "中国美术学院",
-      "ok": false,
-      "error": "fetch failed · EAI_AGAIN · getaddrinfo EAI_AGAIN zb.caa.edu.cn",
-      "preserved": 1
+      "ok": true,
+      "found": 10
     },
     {
       "school": "清华大学美术学院",
-      "ok": false,
-      "error": "fetch failed · ETIMEDOUT",
-      "preserved": 0
+      "ok": true,
+      "found": 3
     },
     {
       "school": "天津美术学院",
-      "ok": false,
-      "error": "fetch failed · ETIMEDOUT",
-      "preserved": 7
+      "ok": true,
+      "found": 9
     },
     {
       "school": "广州美术学院",
