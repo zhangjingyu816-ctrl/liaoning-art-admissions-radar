@@ -1,7 +1,24 @@
 {
-  "updatedAt": "2026-12-27T14:11:32.750Z",
+  "updatedAt": "2026-12-28T07:41:16.513Z",
   "cutoff": "2026-07-01",
   "records": [
+    {
+      "date": "2026-12-28",
+      "school": "四川美术学院",
+      "type": "notice",
+      "scope": "pending",
+      "important": false,
+      "title": "四川美术学院2027年本科招生网络远...",
+      "summary": "页面涉及：美术学；辽宁适用范围待复核。本条由规则自动发现，请以官方原文为准。",
+      "majors": [
+        "美术学"
+      ],
+      "url": "https://www.scfai.edu.cn/zsb/info/1002/4876.htm",
+      "source": "四川美术学院招生处",
+      "verified": false,
+      "automated": true,
+      "id": "ac2067c0860bae82fa34"
+    },
     {
       "date": "2026-12-26",
       "school": "鲁迅美术学院",
@@ -515,23 +532,6 @@
     },
     {
       "date": "2026-07-28",
-      "school": "四川美术学院",
-      "type": "score",
-      "scope": "national",
-      "important": false,
-      "title": "四川美术学院2026年本科录取分数线...",
-      "summary": "页面涉及：美术学；内容属于全国性信息。本条由规则自动发现，请以官方原文为准。",
-      "majors": [
-        "美术学"
-      ],
-      "url": "https://www.scfai.edu.cn/zsb/info/1002/4706.htm",
-      "source": "四川美术学院招生处",
-      "verified": false,
-      "automated": true,
-      "id": "1c167e4891b1caad702c"
-    },
-    {
-      "date": "2026-07-28",
       "school": "天津美术学院",
       "type": "score",
       "scope": "pending",
@@ -708,6 +708,23 @@
     }
   ],
   "historyRecords": [
+    {
+      "date": "2026-12-28",
+      "school": "四川美术学院",
+      "type": "notice",
+      "scope": "pending",
+      "important": false,
+      "title": "四川美术学院2027年本科招生网络远...",
+      "summary": "页面涉及：美术学；辽宁适用范围待复核。本条由规则自动发现，请以官方原文为准。",
+      "majors": [
+        "美术学"
+      ],
+      "url": "https://www.scfai.edu.cn/zsb/info/1002/4876.htm",
+      "source": "四川美术学院招生处",
+      "verified": false,
+      "automated": true,
+      "id": "ac2067c0860bae82fa34"
+    },
     {
       "date": "2026-12-26",
       "school": "鲁迅美术学院",
@@ -3030,18 +3047,19 @@
     }
   ],
   "status": {
-    "updatedAt": "2026-12-27T14:11:32.750Z",
+    "updatedAt": "2026-12-28T07:41:16.513Z",
     "cutoff": "2026-07-01",
     "configuredSources": 15,
-    "successfulSources": 11,
-    "failedSources": 4,
+    "successfulSources": 4,
+    "failedSources": 11,
     "discoveredRecords": 34,
-    "discoveredHistoryRecords": 111,
+    "discoveredHistoryRecords": 112,
     "results": [
       {
         "school": "上海戏剧学院",
-        "ok": true,
-        "found": 0
+        "ok": false,
+        "error": "fetch failed · ETIMEDOUT",
+        "preserved": 0
       },
       {
         "school": "中央民族大学",
@@ -3050,13 +3068,15 @@
       },
       {
         "school": "中国传媒大学",
-        "ok": true,
-        "found": 9
+        "ok": false,
+        "error": "fetch failed · ETIMEDOUT",
+        "preserved": 1
       },
       {
         "school": "鲁迅美术学院",
-        "ok": true,
-        "found": 14
+        "ok": false,
+        "error": "fetch failed · ETIMEDOUT",
+        "preserved": 6
       },
       {
         "school": "湖北美术学院",
@@ -3065,13 +3085,15 @@
       },
       {
         "school": "西安美术学院",
-        "ok": true,
-        "found": 17
+        "ok": false,
+        "error": "fetch failed · ETIMEDOUT",
+        "preserved": 4
       },
       {
         "school": "北京服装学院",
-        "ok": true,
-        "found": 0
+        "ok": false,
+        "error": "fetch failed · ETIMEDOUT",
+        "preserved": 0
       },
       {
         "school": "四川美术学院",
@@ -3104,13 +3126,15 @@
       },
       {
         "school": "清华大学美术学院",
-        "ok": true,
-        "found": 3
+        "ok": false,
+        "error": "fetch failed · ETIMEDOUT",
+        "preserved": 0
       },
       {
         "school": "天津美术学院",
-        "ok": true,
-        "found": 9
+        "ok": false,
+        "error": "fetch failed · ETIMEDOUT",
+        "preserved": 7
       },
       {
         "school": "广州美术学院",
