@@ -1,16 +1,17 @@
 {
-  "updatedAt": "2026-12-30T07:35:35.806Z",
+  "updatedAt": "2026-12-30T15:45:36.645Z",
   "cutoff": "2026-07-01",
   "configuredSources": 15,
-  "successfulSources": 4,
-  "failedSources": 11,
-  "discoveredRecords": 34,
-  "discoveredHistoryRecords": 112,
+  "successfulSources": 7,
+  "failedSources": 8,
+  "discoveredRecords": 35,
+  "discoveredHistoryRecords": 113,
   "results": [
     {
       "school": "上海戏剧学院",
-      "ok": true,
-      "found": 0
+      "ok": false,
+      "error": "fetch failed · ETIMEDOUT",
+      "preserved": 0
     },
     {
       "school": "中央民族大学",
@@ -19,21 +20,19 @@
     },
     {
       "school": "中国传媒大学",
-      "ok": false,
-      "error": "fetch failed · ETIMEDOUT",
-      "preserved": 1
+      "ok": true,
+      "found": 9
     },
     {
       "school": "鲁迅美术学院",
       "ok": false,
-      "error": "fetch failed · EAI_AGAIN · getaddrinfo EAI_AGAIN www.lumei.edu.cn",
+      "error": "fetch failed · ETIMEDOUT",
       "preserved": 6
     },
     {
       "school": "湖北美术学院",
-      "ok": false,
-      "error": "fetch failed · ETIMEDOUT",
-      "preserved": 0
+      "ok": true,
+      "found": 9
     },
     {
       "school": "西安美术学院",
@@ -43,9 +42,8 @@
     },
     {
       "school": "北京服装学院",
-      "ok": false,
-      "error": "fetch failed · ETIMEDOUT",
-      "preserved": 0
+      "ok": true,
+      "found": 0
     },
     {
       "school": "四川美术学院",
@@ -78,9 +76,8 @@
     },
     {
       "school": "清华大学美术学院",
-      "ok": false,
-      "error": "fetch failed · ETIMEDOUT",
-      "preserved": 0
+      "ok": true,
+      "found": 3
     },
     {
       "school": "天津美术学院",
