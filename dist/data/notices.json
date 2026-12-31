@@ -1,7 +1,24 @@
 {
-  "updatedAt": "2026-12-31T07:40:38.357Z",
+  "updatedAt": "2026-12-31T15:58:19.622Z",
   "cutoff": "2026-07-01",
   "records": [
+    {
+      "date": "2026-12-31",
+      "school": "北京服装学院",
+      "type": "notice",
+      "scope": "pending",
+      "important": false,
+      "title": "2027年美术与设计类专业（校考）考试大纲",
+      "summary": "页面涉及：美术与设计；辽宁适用范围待复核。本条由规则自动发现，请以官方原文为准。",
+      "majors": [
+        "美术与设计"
+      ],
+      "url": "https://bkzs.bift.edu.cn/docs/2026-12/cf9ee6cbf1654909b4ab756857c3d257.pdf",
+      "source": "北京服装学院本科招生网",
+      "verified": false,
+      "automated": true,
+      "id": "5b951510b3278728fa99"
+    },
     {
       "date": "2026-12-30",
       "school": "广州美术学院",

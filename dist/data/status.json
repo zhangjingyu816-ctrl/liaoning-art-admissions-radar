@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-31T07:40:38.357Z",
+  "updatedAt": "2026-12-31T15:58:19.622Z",
   "cutoff": "2026-07-01",
   "configuredSources": 15,
-  "successfulSources": 8,
-  "failedSources": 7,
-  "discoveredRecords": 35,
-  "discoveredHistoryRecords": 113,
+  "successfulSources": 7,
+  "failedSources": 8,
+  "discoveredRecords": 36,
+  "discoveredHistoryRecords": 114,
   "results": [
     {
       "school": "上海戏剧学院",
@@ -19,8 +19,9 @@
     },
     {
       "school": "中国传媒大学",
-      "ok": true,
-      "found": 9
+      "ok": false,
+      "error": "fetch failed · ETIMEDOUT",
+      "preserved": 1
     },
     {
       "school": "鲁迅美术学院",
@@ -42,7 +43,7 @@
     {
       "school": "北京服装学院",
       "ok": true,
-      "found": 0
+      "found": 1
     },
     {
       "school": "四川美术学院",
