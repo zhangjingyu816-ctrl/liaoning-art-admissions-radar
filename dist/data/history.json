@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T15:58:19.622Z",
+  "updatedAt": "2027-01-01T07:51:54.364Z",
   "cutoff": "2024-01-01",
   "records": [
     {
@@ -46,6 +46,40 @@
       "verified": false,
       "automated": true,
       "id": "8edea8f63601b674442e"
+    },
+    {
+      "date": "2026-12-30",
+      "school": "天津美术学院",
+      "type": "notice",
+      "scope": "pending",
+      "important": false,
+      "title": "天津美术学院2027年本科招生线上初选报名公告",
+      "summary": "页面涉及：美术学；辽宁适用范围待复核。本条由规则自动发现，请以官方原文为准。",
+      "majors": [
+        "美术学"
+      ],
+      "url": "https://zsbgs.tjarts.edu.cn/info/1003/3344.htm",
+      "source": "天津美术学院招生办公室",
+      "verified": false,
+      "automated": true,
+      "id": "8b1677a67b97ff95e98f"
+    },
+    {
+      "date": "2026-12-30",
+      "school": "天津美术学院",
+      "type": "notice",
+      "scope": "pending",
+      "important": false,
+      "title": "天津美术学院2027年本科招生简章",
+      "summary": "页面涉及：美术学；辽宁适用范围待复核。本条由规则自动发现，请以官方原文为准。",
+      "majors": [
+        "美术学"
+      ],
+      "url": "https://zsbgs.tjarts.edu.cn/info/1003/3334.htm",
+      "source": "天津美术学院招生办公室",
+      "verified": false,
+      "automated": true,
+      "id": "9c4cf36bc6da38e70361"
     },
     {
       "date": "2026-12-28",

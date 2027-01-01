@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-31T15:58:19.622Z",
+  "updatedAt": "2027-01-01T07:51:54.364Z",
   "cutoff": "2026-07-01",
   "configuredSources": 15,
-  "successfulSources": 7,
-  "failedSources": 8,
-  "discoveredRecords": 36,
-  "discoveredHistoryRecords": 114,
+  "successfulSources": 8,
+  "failedSources": 7,
+  "discoveredRecords": 38,
+  "discoveredHistoryRecords": 116,
   "results": [
     {
       "school": "上海戏剧学院",
@@ -19,9 +19,8 @@
     },
     {
       "school": "中国传媒大学",
-      "ok": false,
-      "error": "fetch failed · ETIMEDOUT",
-      "preserved": 1
+      "ok": true,
+      "found": 9
     },
     {
       "school": "鲁迅美术学院",
@@ -71,19 +70,19 @@
     {
       "school": "中国美术学院",
       "ok": false,
-      "error": "fetch failed · EAI_AGAIN · getaddrinfo EAI_AGAIN zb.caa.edu.cn",
+      "error": "fetch failed · ETIMEDOUT",
       "preserved": 1
     },
     {
       "school": "清华大学美术学院",
-      "ok": true,
-      "found": 3
+      "ok": false,
+      "error": "fetch failed · ETIMEDOUT",
+      "preserved": 0
     },
     {
       "school": "天津美术学院",
-      "ok": false,
-      "error": "fetch failed · ETIMEDOUT",
-      "preserved": 7
+      "ok": true,
+      "found": 9
     },
     {
       "school": "广州美术学院",
