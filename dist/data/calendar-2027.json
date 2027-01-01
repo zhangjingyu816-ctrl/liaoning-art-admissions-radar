@@ -1,7 +1,7 @@
 {
   "version": 1,
   "season": 2027,
-  "updatedAt": "2026-12-30T21:12:25.373Z",
+  "updatedAt": "2027-01-01T20:21:16.659Z",
   "schools": [
     {
       "id": "lumei",
@@ -65,9 +65,9 @@
       "id": "xian-art",
       "name": "西安美术学院",
       "sourceUrl": "https://zhshch.xafa.edu.cn/bkszs1/zxdt.htm",
-      "noticeUrl": "https://zhshch.xafa.edu.cn/info/1014/4906.htm",
-      "noticeTitle": "西安美术学院2027年本科招生专业校考考试大纲公告",
-      "publishedAt": "2026-12-23"
+      "noticeUrl": "https://zhshch.xafa.edu.cn/info/1015/4926.htm",
+      "noticeTitle": "西安美术学院2027年本科招生简章",
+      "publishedAt": "2026-12-31"
     },
     {
       "id": "beijing-fashion",
@@ -149,5 +149,28 @@
       "publishedAt": "2026-09-30"
     }
   ],
-  "events": []
+  "events": [
+    {
+      "id": "radar-3377adba9338a8d0",
+      "schoolId": "xian-art",
+      "type": "registration",
+      "title": "报名",
+      "start": "2027-01-06",
+      "end": "2027-01-12",
+      "sourceUrl": "https://zhshch.xafa.edu.cn/info/1015/4926.htm",
+      "sourceTitle": "西安美术学院2027年本科招生简章",
+      "publishedAt": "2026-12-31"
+    },
+    {
+      "id": "radar-ecbd70c0b6179f1e",
+      "schoolId": "xian-art",
+      "type": "offline",
+      "title": "现场复试",
+      "start": "2027-02-27",
+      "end": "2027-02-27",
+      "sourceUrl": "https://zhshch.xafa.edu.cn/info/1015/4926.htm",
+      "sourceTitle": "西安美术学院2027年本科招生简章",
+      "publishedAt": "2026-12-31"
+    }
+  ]
 }
