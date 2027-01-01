@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T07:51:54.364Z",
+  "updatedAt": "2027-01-01T16:20:21.304Z",
   "cutoff": "2026-07-01",
   "records": [
     {
@@ -18,6 +18,29 @@
       "verified": false,
       "automated": true,
       "id": "5b951510b3278728fa99"
+    },
+    {
+      "date": "2026-12-31",
+      "school": "西安美术学院",
+      "type": "policy",
+      "scope": "national",
+      "important": false,
+      "title": "西安美术学院2027年本科招生简章",
+      "summary": "页面涉及：美术与设计、美术学、绘画、中国画、雕塑、工艺美术、动画；内容属于全国性信息。本条由规则自动发现，请以官方原文为准。",
+      "majors": [
+        "美术与设计",
+        "美术学",
+        "绘画",
+        "中国画",
+        "雕塑",
+        "工艺美术",
+        "动画"
+      ],
+      "url": "https://zhshch.xafa.edu.cn/info/1015/4926.htm",
+      "source": "西安美术学院招生信息网",
+      "verified": false,
+      "automated": true,
+      "id": "08f19b3438062e88eba0"
     },
     {
       "date": "2026-12-30",
@@ -803,6 +826,29 @@
       "verified": false,
       "automated": true,
       "id": "5b951510b3278728fa99"
+    },
+    {
+      "date": "2026-12-31",
+      "school": "西安美术学院",
+      "type": "policy",
+      "scope": "national",
+      "important": false,
+      "title": "西安美术学院2027年本科招生简章",
+      "summary": "页面涉及：美术与设计、美术学、绘画、中国画、雕塑、工艺美术、动画；内容属于全国性信息。本条由规则自动发现，请以官方原文为准。",
+      "majors": [
+        "美术与设计",
+        "美术学",
+        "绘画",
+        "中国画",
+        "雕塑",
+        "工艺美术",
+        "动画"
+      ],
+      "url": "https://zhshch.xafa.edu.cn/info/1015/4926.htm",
+      "source": "西安美术学院招生信息网",
+      "verified": false,
+      "automated": true,
+      "id": "08f19b3438062e88eba0"
     },
     {
       "date": "2026-12-30",
@@ -3205,13 +3251,13 @@
     }
   ],
   "status": {
-    "updatedAt": "2027-01-01T07:51:54.364Z",
+    "updatedAt": "2027-01-01T16:20:21.304Z",
     "cutoff": "2026-07-01",
     "configuredSources": 15,
-    "successfulSources": 8,
-    "failedSources": 7,
-    "discoveredRecords": 38,
-    "discoveredHistoryRecords": 116,
+    "successfulSources": 12,
+    "failedSources": 3,
+    "discoveredRecords": 39,
+    "discoveredHistoryRecords": 117,
     "results": [
       {
         "school": "上海戏剧学院",
@@ -3241,9 +3287,8 @@
       },
       {
         "school": "西安美术学院",
-        "ok": false,
-        "error": "fetch failed · ETIMEDOUT",
-        "preserved": 4
+        "ok": true,
+        "found": 17
       },
       {
         "school": "北京服装学院",
@@ -3257,9 +3302,8 @@
       },
       {
         "school": "上海大学",
-        "ok": false,
-        "error": "fetch failed · ETIMEDOUT",
-        "preserved": 2
+        "ok": true,
+        "found": 2
       },
       {
         "school": "广西师范大学",
@@ -3275,15 +3319,13 @@
       },
       {
         "school": "中国美术学院",
-        "ok": false,
-        "error": "fetch failed · ETIMEDOUT",
-        "preserved": 1
+        "ok": true,
+        "found": 10
       },
       {
         "school": "清华大学美术学院",
-        "ok": false,
-        "error": "fetch failed · ETIMEDOUT",
-        "preserved": 0
+        "ok": true,
+        "found": 3
       },
       {
         "school": "天津美术学院",
