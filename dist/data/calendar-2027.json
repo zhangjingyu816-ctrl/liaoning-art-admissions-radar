@@ -1,7 +1,7 @@
 {
   "version": 1,
   "season": 2027,
-  "updatedAt": "2027-01-02T05:30:45.691Z",
+  "updatedAt": "2027-01-02T05:48:35.373Z",
   "schools": [
     {
       "id": "lumei",
@@ -151,6 +151,19 @@
   ],
   "events": [
     {
+      "id": "radar-34d068f26839ac90",
+      "schoolId": "sichuan-art",
+      "type": "registration",
+      "title": "初试报名",
+      "start": "2026-12-22",
+      "end": "2026-12-28",
+      "sourceUrl": "https://www.scfai.edu.cn/zsb/info/1002/4866.htm",
+      "sourceTitle": "四川美术学院2027年全日制普通本科招生简章-四川美术学院招生处",
+      "time": "首日 09:00 至末日 12:00",
+      "notes": "逾期不予补报",
+      "publishedAt": "2026-12-21"
+    },
+    {
       "id": "radar-7b563d1a7af70286",
       "schoolId": "tianjin-art",
       "type": "registration",
@@ -175,6 +188,41 @@
       "publishedAt": "2026-12-31",
       "time": "首日 10:00 至末日 17:00",
       "notes": "通过“央美招生”微信服务号报名。设计学类按省统考成绩初选，初选合格后按通知缴费。"
+    },
+    {
+      "id": "radar-7e78522b956a1872",
+      "schoolId": "sichuan-art",
+      "type": "online",
+      "title": "初试",
+      "start": "2027-01-02",
+      "end": "2027-01-03",
+      "sourceUrl": "https://www.scfai.edu.cn/zsb/info/1002/4866.htm",
+      "sourceTitle": "四川美术学院2027年全日制普通本科招生简章-四川美术学院招生处",
+      "publishedAt": "2026-12-21"
+    },
+    {
+      "id": "radar-8183e15fdfdc38a2",
+      "schoolId": "guangzhou-art",
+      "type": "registration",
+      "title": "书法类 · 初试报名",
+      "start": "2027-01-04",
+      "end": "2027-01-09",
+      "sourceUrl": "https://zs.gzarts.edu.cn/info/1037/4989.htm",
+      "sourceTitle": "广州美术学院2027年普通本科招生简章-广州美术学院招生考试中心",
+      "publishedAt": "2026-12-30",
+      "time": "首日 14:00 至末日 14:00"
+    },
+    {
+      "id": "radar-c3445832590ab991",
+      "schoolId": "guangzhou-art",
+      "type": "registration",
+      "title": "美术与设计类 · 初试报名",
+      "start": "2027-01-04",
+      "end": "2027-01-09",
+      "sourceUrl": "https://zs.gzarts.edu.cn/info/1037/4989.htm",
+      "sourceTitle": "广州美术学院2027年普通本科招生简章-广州美术学院招生考试中心",
+      "publishedAt": "2026-12-30",
+      "time": "首日 14:00 至末日 14:00"
     },
     {
       "id": "radar-3377adba9338a8d0",
@@ -214,6 +262,30 @@
       "notes": "适用于美术学类（造型艺术、实验与科技）及文物保护与修复。线上准考证打印时间为 1 月 10 日 08:30 至 1 月 13 日 08:30。中国画、书法学和设计学类不参加本场。"
     },
     {
+      "id": "radar-785d062b025e88ce",
+      "schoolId": "guangzhou-art",
+      "type": "online",
+      "title": "书法类 · 网络初试",
+      "start": "2027-01-16",
+      "end": "2027-01-16",
+      "sourceUrl": "https://zs.gzarts.edu.cn/info/1037/4989.htm",
+      "sourceTitle": "广州美术学院2027年普通本科招生简章-广州美术学院招生考试中心",
+      "publishedAt": "2026-12-30",
+      "location": "线上"
+    },
+    {
+      "id": "radar-e33fe55eabbca004",
+      "schoolId": "guangzhou-art",
+      "type": "online",
+      "title": "美术与设计类 · 网络初试",
+      "start": "2027-01-16",
+      "end": "2027-01-16",
+      "sourceUrl": "https://zs.gzarts.edu.cn/info/1037/4989.htm",
+      "sourceTitle": "广州美术学院2027年普通本科招生简章-广州美术学院招生考试中心",
+      "publishedAt": "2026-12-30",
+      "location": "线上"
+    },
+    {
       "id": "radar-11375470b019c8b7",
       "schoolId": "xian-art",
       "type": "online",
@@ -224,6 +296,30 @@
       "sourceTitle": "西安美术学院2027年本科招生简章",
       "publishedAt": "2026-12-31",
       "notes": "分上午、下午两个场次，具体安排另行公告。"
+    },
+    {
+      "id": "radar-da7fa78cf2cb2380",
+      "schoolId": "guangzhou-art",
+      "type": "online",
+      "title": "美术与设计类 · 网络初试",
+      "start": "2027-01-17",
+      "end": "2027-01-17",
+      "sourceUrl": "https://zs.gzarts.edu.cn/info/1037/4989.htm",
+      "sourceTitle": "广州美术学院2027年普通本科招生简章-广州美术学院招生考试中心",
+      "publishedAt": "2026-12-30",
+      "location": "线上"
+    },
+    {
+      "id": "radar-0005c62585794299",
+      "schoolId": "guangzhou-art",
+      "type": "offline",
+      "title": "美术与设计类 · 现场复试",
+      "start": "2027-02-27",
+      "end": "2027-02-27",
+      "sourceUrl": "https://zs.gzarts.edu.cn/info/1037/4989.htm",
+      "sourceTitle": "广州美术学院2027年普通本科招生简章-广州美术学院招生考试中心",
+      "publishedAt": "2026-12-30",
+      "location": "广州、佛山、深圳、惠州（具体安排待复试正式报名时公布）"
     },
     {
       "id": "radar-b8f4c5037fbeee7d",
@@ -248,6 +344,18 @@
       "sourceUrl": "https://zhshch.xafa.edu.cn/info/1015/4926.htm",
       "sourceTitle": "西安美术学院2027年本科招生简章",
       "publishedAt": "2026-12-31"
+    },
+    {
+      "id": "radar-579d8343fff1a4b3",
+      "schoolId": "guangzhou-art",
+      "type": "offline",
+      "title": "书法类 · 现场复试",
+      "start": "2027-02-28",
+      "end": "2027-02-28",
+      "sourceUrl": "https://zs.gzarts.edu.cn/info/1037/4989.htm",
+      "sourceTitle": "广州美术学院2027年普通本科招生简章-广州美术学院招生考试中心",
+      "publishedAt": "2026-12-30",
+      "location": "广州"
     },
     {
       "id": "radar-614ac95f38730af0",
