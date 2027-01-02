@@ -1,7 +1,7 @@
 {
   "version": 1,
   "season": 2027,
-  "updatedAt": "2027-01-01T20:21:16.659Z",
+  "updatedAt": "2027-01-02T05:30:45.691Z",
   "schools": [
     {
       "id": "lumei",
@@ -15,9 +15,9 @@
       "id": "cafa",
       "name": "中央美术学院",
       "sourceUrl": "https://www.cafa.edu.cn/sp/nl/?ci=802",
-      "noticeUrl": "https://www.cafa.edu.cn/st/2026/80233747.htm",
-      "noticeTitle": "中央美术学院2027年艺术类本科专业招生考试公告",
-      "publishedAt": "2026-09-30"
+      "noticeUrl": "https://www.cafa.edu.cn/st/2026/80243853.htm",
+      "noticeTitle": "中央美术学院2027年本科招生简章",
+      "publishedAt": "2026-12-31"
     },
     {
       "id": "caa",
@@ -41,9 +41,9 @@
       "id": "tianjin-art",
       "name": "天津美术学院",
       "sourceUrl": "https://zsbgs.tjarts.edu.cn/index/bkzs.htm",
-      "noticeUrl": "https://zsbgs.tjarts.edu.cn/info/1003/3204.htm",
-      "noticeTitle": "天津美术学院2027年本科招生校考专业省统考科类对应要求",
-      "publishedAt": "2026-09-30"
+      "noticeUrl": "https://zsbgs.tjarts.edu.cn/info/1003/3344.htm",
+      "noticeTitle": "天津美术学院2027年本科招生线上初选报名公告",
+      "publishedAt": "2026-12-30"
     },
     {
       "id": "sichuan-art",
@@ -151,6 +151,32 @@
   ],
   "events": [
     {
+      "id": "radar-7b563d1a7af70286",
+      "schoolId": "tianjin-art",
+      "type": "registration",
+      "title": "线上初选报名",
+      "start": "2026-12-31",
+      "end": "2027-01-08",
+      "sourceUrl": "https://zsbgs.tjarts.edu.cn/info/1003/3344.htm",
+      "sourceTitle": "天津美术学院2027年本科招生线上初选报名公告",
+      "publishedAt": "2026-12-30",
+      "time": "首日 10:00 至末日 17:00",
+      "notes": "美术学类（绘画类）。报名系统每日 23:00 至次日 07:00 维护。缴费后 24 小时内须在艺术升上传资料。审核通过后可从 1 月 9 日 10:00 起打印初选准考证。"
+    },
+    {
+      "id": "radar-01e6bcfba60e7319",
+      "schoolId": "cafa",
+      "type": "registration",
+      "title": "校考报名",
+      "start": "2027-01-01",
+      "end": "2027-01-05",
+      "sourceUrl": "https://www.cafa.edu.cn/st/2026/80243854.htm",
+      "sourceTitle": "中央美术学院2027年本科招生校考报名须知",
+      "publishedAt": "2026-12-31",
+      "time": "首日 10:00 至末日 17:00",
+      "notes": "通过“央美招生”微信服务号报名。设计学类按省统考成绩初选，初选合格后按通知缴费。"
+    },
+    {
       "id": "radar-3377adba9338a8d0",
       "schoolId": "xian-art",
       "type": "registration",
@@ -162,6 +188,57 @@
       "publishedAt": "2026-12-31"
     },
     {
+      "id": "radar-3a6f3b7d6bf1751f",
+      "schoolId": "tianjin-art",
+      "type": "online",
+      "title": "美术学类（绘画类）· 线上初选",
+      "start": "2027-01-12",
+      "end": "2027-01-12",
+      "sourceUrl": "https://zsbgs.tjarts.edu.cn/info/1003/3334.htm",
+      "sourceTitle": "天津美术学院2027年本科招生简章",
+      "publishedAt": "2026-12-30",
+      "time": "13:00 开始",
+      "notes": "正式考试。模拟考试另安排在 1 月 10 日 13:00、1 月 11 日 13:00 和 18:00。"
+    },
+    {
+      "id": "radar-5026be768d8be4a6",
+      "schoolId": "cafa",
+      "type": "online",
+      "title": "线上考试 · 速写",
+      "start": "2027-01-13",
+      "end": "2027-01-13",
+      "sourceUrl": "https://www.cafa.edu.cn/st/2026/80243853.htm",
+      "sourceTitle": "中央美术学院2027年本科招生简章",
+      "publishedAt": "2026-12-31",
+      "time": "08:30–10:30",
+      "notes": "适用于美术学类（造型艺术、实验与科技）及文物保护与修复。线上准考证打印时间为 1 月 10 日 08:30 至 1 月 13 日 08:30。中国画、书法学和设计学类不参加本场。"
+    },
+    {
+      "id": "radar-11375470b019c8b7",
+      "schoolId": "xian-art",
+      "type": "online",
+      "title": "网络初试",
+      "start": "2027-01-17",
+      "end": "2027-01-17",
+      "sourceUrl": "https://zhshch.xafa.edu.cn/info/1015/4926.htm",
+      "sourceTitle": "西安美术学院2027年本科招生简章",
+      "publishedAt": "2026-12-31",
+      "notes": "分上午、下午两个场次，具体安排另行公告。"
+    },
+    {
+      "id": "radar-b8f4c5037fbeee7d",
+      "schoolId": "tianjin-art",
+      "type": "offline",
+      "title": "美术学类（绘画类）· 现场复试",
+      "start": "2027-02-27",
+      "end": "2027-02-27",
+      "sourceUrl": "https://zsbgs.tjarts.edu.cn/info/1003/3334.htm",
+      "sourceTitle": "天津美术学院2027年本科招生简章",
+      "publishedAt": "2026-12-30",
+      "location": "天津美术学院及天津市内指定考点",
+      "notes": "初选合格后须进行复试网上确认，确认与打印准考证时间另行通知。"
+    },
+    {
       "id": "radar-ecbd70c0b6179f1e",
       "schoolId": "xian-art",
       "type": "offline",
@@ -171,6 +248,19 @@
       "sourceUrl": "https://zhshch.xafa.edu.cn/info/1015/4926.htm",
       "sourceTitle": "西安美术学院2027年本科招生简章",
       "publishedAt": "2026-12-31"
+    },
+    {
+      "id": "radar-614ac95f38730af0",
+      "schoolId": "cafa",
+      "type": "offline",
+      "title": "现场考试",
+      "start": "2027-02-28",
+      "end": "2027-02-28",
+      "sourceUrl": "https://www.cafa.edu.cn/st/2026/80243853.htm",
+      "sourceTitle": "中央美术学院2027年本科招生简章",
+      "publishedAt": "2026-12-31",
+      "time": "08:30–11:30、13:30–16:30",
+      "notes": "各校考专业按简章规定科目参加。中国画、书法学仅参加现场考试，其他专业须先通过线上考试或统考初选。考点与考场安排另行通知。"
     }
   ]
 }
