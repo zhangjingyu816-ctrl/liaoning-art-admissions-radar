@@ -625,6 +625,14 @@ function sameEvent(left, right) {
   return left.start === right.start && (left.end || left.start) === (right.end || right.start) && (left.time || '') === (right.time || '') && left.type === right.type
 }
 
+// Any explicit end is displayed as a range in the mini program. The parser
+// can retain a full interval internally while single days display only once.
+export function publicEvent(event) {
+  if (event.end !== event.start) return event
+  const { end, ...singleDay } = event
+  return singleDay
+}
+
 export function mergeScheduleEvents(previous, current, review, holds = []) {
   const groups = new Map()
   for (const change of current) {
@@ -657,9 +665,8 @@ export function mergeScheduleEvents(previous, current, review, holds = []) {
     // Retain reviewed subject times and scope when a text-only scan sees
     // the same date but lacks the image table or other existing detail.
     if (existing && existing.publishedAt && existing.publishedAt === newest.publishedAt &&
-        existing.type === newest.type && existing.start === newest.start && existing.end === newest.end &&
-        !UPDATE_TITLE.test(newest.sourceTitle) && (existing.notes || existing.location) &&
-        existing.time === newest.time) continue
+        sameEvent(existing, newest) && !UPDATE_TITLE.test(newest.sourceTitle) &&
+        (existing.notes || existing.location)) continue
     safe.set(id, newest)
   }
   for (const hold of holds) {
@@ -801,7 +808,8 @@ async function run() {
   // A manually checked correction with the same event ID is authoritative.
   const eventsById = new Map(automaticallyFound.map(event => [event.id, event]))
   for (const event of seed.events) eventsById.set(event.id, event)
-  const events = [...eventsById.values()].sort((left, right) => left.start.localeCompare(right.start) || left.id.localeCompare(right.id))
+  const events = [...eventsById.values()].map(publicEvent)
+    .sort((left, right) => left.start.localeCompare(right.start) || left.id.localeCompare(right.id))
   const schools = reads.map(read => read.summary)
   const payload = { version: 1, season: SEASON, updatedAt: now, schools, events }
   if (JSON.stringify(prior.schools) !== JSON.stringify(schools) ||

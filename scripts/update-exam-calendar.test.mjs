@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
-  extractSchedules, identifySupplement, isCurrentNotice, mergeScheduleEvents, processSupplement
+  extractSchedules, identifySupplement, isCurrentNotice, mergeScheduleEvents, processSupplement, publicEvent
 } from './update-exam-calendar.mjs'
 
 const school = { id: 'lumei', name: '鲁迅美术学院', sourceUrl: 'https://www.lumei.edu.cn/zsjy/bkszs.htm' }
@@ -202,6 +202,17 @@ test('distinguishes two sessions on the same day from multiple possible days', (
   assert.equal(entries[0].start,'2027-01-17')
   assert.equal(entries[0].type,'online')
   assert.equal(entries[0].notes,'区分上下午两个场次')
+})
+
+test('single days display once and remain the same event after a second scan', () => {
+  const [exam] = extractSchedules('网络初试时间：2027年1月17日。',school,notice)
+  const [signup] = extractSchedules('报名时间：2026年12月31日至2027年1月8日',school,notice)
+  const saved = publicEvent(exam)
+  assert.equal(saved.end,undefined)
+  assert.equal(publicEvent(signup).end,'2027-01-08')
+  const audit=[]
+  assert.deepEqual(mergeScheduleEvents([saved],[exam],audit).map(publicEvent),[saved])
+  assert.deepEqual(audit,[])
 })
 
 test('the embedded viewer only reads literal same-origin PDF references',async t=>{
