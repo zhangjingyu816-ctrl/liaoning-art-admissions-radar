@@ -231,11 +231,34 @@ export function extractSchedules(body, school, notice) {
   return [...candidates].filter(([phase]) => !conflicting.has(phase)).map(([, item]) => item)
 }
 
+// A detailed session table can enrich a separately dated online round. Never
+// infer an exam from the signup, mock or ticket columns, nor invent a day.
+function formalSessions(raw) {
+  const compact = raw.normalize('NFKC').replace(/\s+/g, '')
+  if (!compact || compact.length > 500) return null
+  const token = /(?:第[一二三四五六七八九十\d]+场)?(\d{1,2})月(\d{1,2})日(\d{1,2}:\d{2})[-–—~至](\d{1,2}:\d{2})/y
+  const days = new Map()
+  while (token.lastIndex < compact.length) {
+    const match = token.exec(compact)
+    if (!match) return null
+    const date = dateKey(SEASON, match[1], match[2])
+    const from = normalizedClock(match[3])
+    const to = normalizedClock(match[4])
+    if (!date || !inScheduleSeason(date) || !from || !to || from >= to) return null
+    const times = days.get(date) || []
+    if (times.length && times[times.length - 1].to > from) return null
+    times.push({from, to})
+    days.set(date, times)
+  }
+  return days
+}
+
 // Only explicit official HTML table headers identify a schedule. Preserve the
 // category and rowspans so art and calligraphy dates never overwrite each other.
 export function extractTableSchedules(html, school, notice) {
   if (!isCurrentNotice(notice.title) || !SCHEDULE_TITLE.test(notice.title)) return []
   const events = []
+  const sessions = new Map()
   for (const table of html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)) {
     if (/往年|原定|暂定|拟定|港澳|华侨|研究生|202[0-6]年/.test(htmlText(table[1]))) continue
     const rows = [], spans = []
@@ -265,10 +288,21 @@ export function extractTableSchedules(html, school, notice) {
     const phaseCol = head.findIndex(x => x === '阶段')
     const examCol = head.findIndex(x => x === '考试时间')
     const registrationCol = head.findIndex(x => x === '报名时间')
+    const sessionsCol = head.findIndex(x => (x || '').replace(/\s+/g, '') === '正式考试场次及时间')
     if (categoryCol < 0 || (registrationCol < 0 && (phaseCol < 0 || examCol < 0))) continue
     for (const row of rows.slice(1)) {
       const category = row[categoryCol]
       if (!['美术与设计类', '书法类'].includes(category)) continue
+      // Require the initial exam table layout. A retest registration or
+      // confirmation table must never become an initial application period.
+      if (registrationCol >= 0) {
+        const stage = row[phaseCol] || notice.title
+        if (/复试|终试|确认/.test(stage) || (sessionsCol < 0 && !/初试/.test(stage))) continue
+        if (sessionsCol >= 0) {
+          const rawSessions = row[sessionsCol] || ''
+          sessions.set(category, sessions.has(category) ? null : formalSessions(rawSessions))
+        }
+      }
       const phase = registrationCol >= 0 ? '初试报名' : (row[phaseCol] || '').replace(/\s+/g, '')
       const type = registrationCol >= 0 ? 'registration' : phase === '网络初试' ? 'online' : phase === '现场复试' ? 'offline' : ''
       if (!type) continue
@@ -287,6 +321,15 @@ export function extractTableSchedules(html, school, notice) {
         if (place) event.location = place
         if (!events.some(x => x.id === id)) events.push(event)
       }
+    }
+  }
+  for (const [category, days] of sessions) {
+    if (!days) continue
+    const exams = events.filter(e => e.type === 'online' && e.title === category + ' · 网络初试')
+    if (exams.length !== days.size || !exams.every(e => e.start === e.end && days.has(e.start))) continue
+    for (const exam of exams) {
+      const time = days.get(exam.start).map(s => s.from + '–' + s.to).join('、')
+      if (!exam.time && time.length <= 150) exam.time = time
     }
   }
   return events
@@ -679,6 +722,43 @@ export function mergeScheduleEvents(previous, current, review, holds = []) {
   return [...safe.values()].sort((left, right) => left.start.localeCompare(right.start) || left.id.localeCompare(right.id))
 }
 
+// Display each day's session table separately from the exam date range.
+// Existing mini-program versions already distinguish reminders from exams.
+// Do not carry a reviewed image row over to a moved or cancelled exam.
+export function sessionReminders(events, tables = []) {
+  const byId = new Map(events.map(event => [event.id, event]))
+  const reminders = []
+  for (const table of tables) {
+    const {schoolId, sourceUrl, sourceTitle, publishedAt} = table
+    const daily = new Map()
+    for (const round of table.rounds) {
+      const exam = byId.get(round.eventId)
+      if (!exam || exam.schoolId !== schoolId || exam.type !== 'online' || !exam.time ||
+          exam.start !== round.start || (exam.end || exam.start) !== (round.end || round.start) ||
+          !exam.publishedAt || exam.publishedAt > publishedAt || !exam.title.includes('初试')) continue
+      if (round.days) {
+        if (exam.time !== round.time) continue
+        for (const [day, text] of Object.entries(round.days)) {
+          if (day >= exam.start && day <= (exam.end || exam.start)) daily.set(day, [text])
+        }
+      } else if (round.subject && exam.title.startsWith(round.subject + ' · ') &&
+                 exam.sourceUrl === sourceUrl.split('#')[0] && !exam.end) {
+        const rows = daily.get(exam.start) || []
+        rows.push(round.subject + ' ' + exam.time)
+        daily.set(exam.start, rows)
+      }
+    }
+    for (const [start, rows] of daily) {
+      reminders.push({
+        id: eventId(schoolId, '初试场次|' + start), schoolId, type: 'reminder', mode: 'online',
+        title: '初试场次', start, dateText: rows.join('，'), notes: '个人场次以准考证为准',
+        sourceUrl, sourceTitle, publishedAt
+      })
+    }
+  }
+  return reminders.sort((a,b) => a.start.localeCompare(b.start) || a.id.localeCompare(b.id))
+}
+
 async function optionalJson(file, fallback) {
   try {
     return JSON.parse(await readFile(file, 'utf8'))
@@ -811,8 +891,11 @@ async function run() {
   const events = [...eventsById.values()].map(publicEvent)
     .sort((left, right) => left.start.localeCompare(right.start) || left.id.localeCompare(right.id))
   const schools = reads.map(read => read.summary)
-  const payload = { version: 1, season: SEASON, updatedAt: now, schools, events }
-  if (JSON.stringify(prior.schools) !== JSON.stringify(schools) ||
+  const milestones = sessionReminders(events, seed.sessionTables)
+  const payload = { version: 1, season: SEASON, updatedAt: now, schools, events,
+    ...(milestones.length ? {milestones} : {}) }
+  if (JSON.stringify(prior.milestones || []) !== JSON.stringify(milestones) ||
+      JSON.stringify(prior.schools) !== JSON.stringify(schools) ||
       JSON.stringify(prior.events) !== JSON.stringify(events) || !await optionalJson(outputPath, null)) {
     await writeJson(outputPath, payload)
   }

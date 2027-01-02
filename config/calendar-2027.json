@@ -149,5 +149,48 @@
       "publishedAt": "2026-09-30"
     }
   ],
-  "events": []
+  "events": [],
+  "sessionTables": [
+    {
+      "schoolId": "sichuan-art",
+      "sourceUrl": "https://www.scfai.edu.cn/zsb/info/1002/4876.htm#vsb_content",
+      "sourceTitle": "四川美术学院2027年本科招生网络远程初试考生须知",
+      "publishedAt": "2026-12-28",
+      "rounds": [
+        {
+          "eventId": "radar-7e78522b956a1872",
+          "start": "2027-01-02",
+          "end": "2027-01-03",
+          "time": "2 日 09:30–11:30、14:00–16:00，3 日仅 09:30–11:30",
+          "days": {
+            "2027-01-02": "上午 09:30–11:30，下午 14:00–16:00",
+            "2027-01-03": "仅上午 09:30–11:30"
+          }
+        }
+      ]
+    },
+    {
+      "schoolId": "guangzhou-art",
+      "sourceUrl": "https://zs.gzarts.edu.cn/info/1037/4989.htm#content",
+      "sourceTitle": "广州美术学院2027年普通本科招生简章",
+      "publishedAt": "2026-12-30",
+      "rounds": [
+        {
+          "eventId": "radar-785d062b025e88ce",
+          "start": "2027-01-16",
+          "subject": "书法类"
+        },
+        {
+          "eventId": "radar-e33fe55eabbca004",
+          "start": "2027-01-16",
+          "subject": "美术与设计类"
+        },
+        {
+          "eventId": "radar-da7fa78cf2cb2380",
+          "start": "2027-01-17",
+          "subject": "美术与设计类"
+        }
+      ]
+    }
+  ]
 }

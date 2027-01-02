@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
-  extractSchedules, identifySupplement, isCurrentNotice, mergeScheduleEvents, processSupplement, publicEvent
+  extractSchedules, extractTableSchedules, sessionReminders, identifySupplement, isCurrentNotice, mergeScheduleEvents, processSupplement, publicEvent
 } from './update-exam-calendar.mjs'
 
 const school = { id: 'lumei', name: '鲁迅美术学院', sourceUrl: 'https://www.lumei.edu.cn/zsjy/bkszs.htm' }
@@ -228,4 +228,58 @@ test('the embedded viewer only reads literal same-origin PDF references',async t
   assert.deepEqual(seen,[url,'https://zsbgs.tjarts.edu.cn/source.pdf'])
   assert.equal(result.notice.publishedAt,'2026-12-30')
   assert.deepEqual(result.notice.entries,[])
+})
+
+const formalTable = '<table><tr><th>类别</th><th>阶段</th><th>考试时间</th></tr>' +
+  '<tr><td>美术与设计类</td><td>网络初试</td><td>1月16、17日</td></tr>' +
+  '<tr><td>书法类</td><td>网络初试</td><td>1月16日</td></tr>' +
+  '<tr><td>书法类</td><td>现场复试</td><td>2月28日</td></tr></table>'
+const slotsTable = '<table><tr><th>类别</th><th>报名时间</th><th>打印准考证时间</th><th>模拟考试时间</th><th>正式考试场次及时间</th></tr>' +
+  '<tr><td>美术与设计类</td><td rowspan="2">1月4日14:00至1月9日14:00</td><td>1月11日至1月15日</td><td>1月15日</td>' +
+  '<td>第一场1月16日14:30-16:30<br>第二场1月17日09:30-11:30<br>第三场1月17日14:30-16:30</td></tr>' +
+  '<tr><td>书法类</td><td>1月11日至1月15日</td><td>1月15日</td><td>1月16日 10:00-11:00</td></tr></table>'
+
+test('registration clocks and formal sessions stay with the correct subject, date and phase', () => {
+  for (const html of [formalTable+slotsTable, slotsTable+formalTable]) {
+    const events = extractTableSchedules(html, school, notice)
+    assert.deepEqual(events.filter(e => e.type === 'online').map(e => [e.title, e.start, e.time]), [
+      ['美术与设计类 · 网络初试','2027-01-16','14:30–16:30'],
+      ['美术与设计类 · 网络初试','2027-01-17','09:30–11:30、14:30–16:30'],
+      ['书法类 · 网络初试','2027-01-16','10:00–11:00']
+    ])
+    assert.equal(events.length,6)
+    for (const e of events.filter(e => e.type === 'registration')) {
+      assert.deepEqual([e.start,e.end,e.time], ['2027-01-04','2027-01-09','首日 14:00 至末日 14:00'])
+    }
+    assert.equal(events.find(e => e.type === 'offline').time, undefined)
+  }
+})
+
+test('do not copy an invalid or mismatched session to any other day or subject', () => {
+  for (const change of ['1月18日09:30-11:30', '1月17日24:00-25:00','1月17日11:30-09:30',
+    '1月17日09:30-15:30','模拟考试1月17日09:30-11:30','1月17日09:30-11:30（待定）']) {
+    const html = formalTable + slotsTable.replace('1月17日09:30-11:30', change)
+    const events = extractTableSchedules(html, school, notice)
+    const exams = events.filter(e=>e.type==='online')
+    assert.deepEqual(exams.map(e=>e.time), [undefined,undefined,'10:00–11:00'])
+  }
+  assert.equal(extractTableSchedules(slotsTable,school,notice).filter(e=>e.type==='online').length,0)
+  assert.deepEqual(extractTableSchedules(slotsTable, school,
+    {...notice,title:'2027年本科校考复试报名公告'}),[])
+})
+
+test('session reminders are linked to confirmed exams, never registration or moved and cancelled rounds', () => {
+  const base = {id:'s1', schoolId:'art', type:'online', title:'网络初试', start:'2027-01-02',
+    end:'2027-01-03', time:'上午及下午、次日上午', publishedAt:'2026-12-26'}
+  const table = {schoolId:'art', publishedAt:'2026-12-29', sourceUrl:'https://www.example.edu.cn/schedule',
+    rounds:[{eventId:base.id, start:base.start, end:base.end, time:base.time, days:{
+      '2027-01-02':'上午及下午', '2027-01-03':'仅上午'
+    }}]}
+  assert.deepEqual(sessionReminders([base],[table]).map(x=>[x.type,x.start,x.dateText]),[
+    ['reminder','2027-01-02','上午及下午'],['reminder','2027-01-03','仅上午']])
+  for (const changed of [{type:'registration'},{start:base.end},{end:base.start},{time:'下午'},
+    {publishedAt:'2026-12-30'},{schoolId:'another'},{id:'moved'}]) {
+    assert.deepEqual(sessionReminders([{...base,...changed}],[table]),[])
+  }
+  assert.deepEqual(sessionReminders([],[table]),[])
 })

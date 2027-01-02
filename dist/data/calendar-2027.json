@@ -1,7 +1,7 @@
 {
   "version": 1,
   "season": 2027,
-  "updatedAt": "2027-01-02T06:35:39.892Z",
+  "updatedAt": "2027-01-02T06:46:51.909Z",
   "schools": [
     {
       "id": "lumei",
@@ -367,6 +367,60 @@
       "publishedAt": "2026-12-31",
       "time": "08:30–11:30、13:30–16:30",
       "notes": "各校考专业按简章规定科目参加。中国画、书法学仅参加现场考试，其他专业须先通过线上考试或统考初选。考点与考场安排另行通知。"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "radar-efdec4c7d9977f58",
+      "schoolId": "sichuan-art",
+      "type": "reminder",
+      "mode": "online",
+      "title": "初试场次",
+      "start": "2027-01-02",
+      "dateText": "上午 09:30–11:30，下午 14:00–16:00",
+      "notes": "个人场次以准考证为准",
+      "sourceUrl": "https://www.scfai.edu.cn/zsb/info/1002/4876.htm#vsb_content",
+      "sourceTitle": "四川美术学院2027年本科招生网络远程初试考生须知",
+      "publishedAt": "2026-12-28"
+    },
+    {
+      "id": "radar-d69ce5a6e985b56c",
+      "schoolId": "sichuan-art",
+      "type": "reminder",
+      "mode": "online",
+      "title": "初试场次",
+      "start": "2027-01-03",
+      "dateText": "仅上午 09:30–11:30",
+      "notes": "个人场次以准考证为准",
+      "sourceUrl": "https://www.scfai.edu.cn/zsb/info/1002/4876.htm#vsb_content",
+      "sourceTitle": "四川美术学院2027年本科招生网络远程初试考生须知",
+      "publishedAt": "2026-12-28"
+    },
+    {
+      "id": "radar-645efc98a8a137e6",
+      "schoolId": "guangzhou-art",
+      "type": "reminder",
+      "mode": "online",
+      "title": "初试场次",
+      "start": "2027-01-16",
+      "dateText": "书法类 10:00–11:00，美术与设计类 14:30–16:30",
+      "notes": "个人场次以准考证为准",
+      "sourceUrl": "https://zs.gzarts.edu.cn/info/1037/4989.htm#content",
+      "sourceTitle": "广州美术学院2027年普通本科招生简章",
+      "publishedAt": "2026-12-30"
+    },
+    {
+      "id": "radar-06cde945a453be31",
+      "schoolId": "guangzhou-art",
+      "type": "reminder",
+      "mode": "online",
+      "title": "初试场次",
+      "start": "2027-01-17",
+      "dateText": "美术与设计类 09:30–11:30、14:30–16:30",
+      "notes": "个人场次以准考证为准",
+      "sourceUrl": "https://zs.gzarts.edu.cn/info/1037/4989.htm#content",
+      "sourceTitle": "广州美术学院2027年普通本科招生简章",
+      "publishedAt": "2026-12-30"
     }
   ]
 }
