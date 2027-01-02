@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T07:28:54.810Z",
+  "updatedAt": "2027-01-02T14:46:18.194Z",
   "cutoff": "2026-07-01",
   "records": [
     {
@@ -3251,11 +3251,11 @@
     }
   ],
   "status": {
-    "updatedAt": "2027-01-02T07:28:54.810Z",
+    "updatedAt": "2027-01-02T14:46:18.194Z",
     "cutoff": "2026-07-01",
     "configuredSources": 15,
-    "successfulSources": 9,
-    "failedSources": 6,
+    "successfulSources": 12,
+    "failedSources": 3,
     "discoveredRecords": 39,
     "discoveredHistoryRecords": 117,
     "results": [
@@ -3277,7 +3277,7 @@
       {
         "school": "鲁迅美术学院",
         "ok": false,
-        "error": "fetch failed · UND_ERR_CONNECT_TIMEOUT · Connect Timeout Error (attempted address: www.lumei.edu.cn:80, timeout: 10000ms)",
+        "error": "fetch failed · EAI_AGAIN · getaddrinfo EAI_AGAIN www.lumei.edu.cn",
         "preserved": 6
       },
       {
@@ -3302,9 +3302,8 @@
       },
       {
         "school": "上海大学",
-        "ok": false,
-        "error": "fetch failed · ETIMEDOUT",
-        "preserved": 2
+        "ok": true,
+        "found": 2
       },
       {
         "school": "广西师范大学",
@@ -3320,9 +3319,8 @@
       },
       {
         "school": "中国美术学院",
-        "ok": false,
-        "error": "fetch failed · EAI_AGAIN · getaddrinfo EAI_AGAIN zb.caa.edu.cn",
-        "preserved": 1
+        "ok": true,
+        "found": 10
       },
       {
         "school": "清华大学美术学院",
@@ -3331,9 +3329,8 @@
       },
       {
         "school": "天津美术学院",
-        "ok": false,
-        "error": "fetch failed · ETIMEDOUT",
-        "preserved": 9
+        "ok": true,
+        "found": 9
       },
       {
         "school": "广州美术学院",
