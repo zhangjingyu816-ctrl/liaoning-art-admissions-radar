@@ -17,7 +17,7 @@ const ZHEJIANG_CATEGORIES = [
   '40249c45486b4db5b8027f3b6af55849' // 报名须知
 ]
 const EXCLUDED_TITLE = /研究生|硕士|博士|国际学生|留学生|留学预科|港澳台|港澳|澳门保送|香港中学|台湾学测|预科招生|成人高考|继续教育|专升本|高职|省际联考|艺术团|高水平运动队|第二学士|辅修|培训班|招生咨询会|入学复查|成绩复核/
-const NOTICE_TITLE = /校考|艺术类.*(?:招生|考试)|本科.*(?:招生简章|初试|复试|三试|终试|考试说明)/
+const NOTICE_TITLE = /校考|艺术类.*(?:招生|考试)|本科.*(?:招生简章|初选|初试|复试|三试|终试|考试说明|线上考试|现场考试)/
 const SCHEDULE_TITLE = /招生简章|报名(?:时间|须知|通知|安排|公告)|(?:初试|复试|三试|终试|校考|现场考试|线上考试|网络考试).{0,12}(?:时间|须知|通知|安排|公告)/
 const UPDATE_TITLE = /(?:更正|补充|改期|延期|调整|取消).{0,18}(?:报名|考试|初试|复试|三试|终试)|(?:报名|考试|初试|复试|三试|终试).{0,18}(?:更正|补充|改期|延期|调整|取消)/
 const FATAL_CONTEXT = /往年|去年|曾于|原定|样例|示例|模拟|测试账号|模考|考前练习|准考证打印|公布成绩|成绩查询|查询结果|统考时间|省统考报名|延长报名至|暂定|待定|拟于|拟定|仅限|限报|特殊考生|补报名|港澳|台湾|华侨|留学生|国际学生|省际联考|咨询会/
@@ -71,6 +71,10 @@ function normalizedClock(value) {
 }
 
 function parseDateSlot(value) {
+  const weekday = value.match(/^20\d{2}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日\s*\((?:周|星期)([日一二三四五六天])\)/)
+  if (weekday) value = value.replace(/\((?:周|星期)[日一二三四五六天]\)/, '')
+  // A final 日 applies to both days in “2027年1月2-3日”.
+  value = value.replace(/^(20\d{2}\s*年\s*\d{1,2}\s*月\s*\d{1,2})(?=\s*(?:至|到|[-–—~～])\s*\d{1,2}\s*日)/, '$1日')
   const match = value.match(DATE_SLOT)
   if (!match) return null
   const [, year, month, day, startClock, endYear, endMonth, endDay, endClock, sameDayEndClock] = match
@@ -79,10 +83,14 @@ function parseDateSlot(value) {
   const from = normalizedClock(startClock)
   const to = normalizedClock(endClock || sameDayEndClock)
   if (!start || !end || !inScheduleSeason(start) || !inScheduleSeason(end) || end < start || from === null || to === null) return null
+  if (weekday && '日一二三四五六'[new Date(start).getUTCDay()] !== weekday[1].replace('天','日')) return null
   if (start === end && from && to && to < from) return null
   const trailing = value.slice(match[0].length).trim()
   // A list, missing range end, tentative date, or day/clock not captured by this rule needs review.
-  const notes = trailing.match(CONFIRMED_RANGE_NOTE)?.[1]
+  const notes = trailing.match(CONFIRMED_RANGE_NOTE)?.[1] ||
+    trailing.match(/^\((逾期不予补报(?:,\s*考生也不得再修改报名信息)?|区分上下午两个场次|具体时间安排详见官网公告)\)[。.]?$/)?.[1] ||
+    trailing.match(/^,(考试地点及考场安排于考试前另行通知|考试用纸由考生在考前自行准备,纸张规格尺寸±1cm内均属正常范围)。$/)?.[1] ||
+    trailing.match(/^[。.;,，]?\s*(逾期不予补报(?:[,，]不得修改报考信息)?)[。.]?$/)?.[1]
   if (trailing && !notes && !/^[。；;.]$/.test(trailing)) return null
   let time = from && to ? from + '–' + to : from || to
   if (start !== end && from) time = '首日 ' + from + (to ? ' 至末日 ' + to : '')
@@ -130,36 +138,75 @@ export function extractSchedules(body, school, notice) {
   let sectionExcluded = false
   let subsectionExcluded = false
   let nearExcluded = 0
-  for (const raw of body.split(/\r?\n/)) {
-    const sourceLine = raw.normalize('NFKC').replace(/\s+/g, ' ').trim()
+  let sectionRound = ''
+  let roundMode = ''
+  // CMS paragraphs often split a labelled date across two adjacent lines.
+  // Join only an empty, recognized label to the next complete dated line.
+  const tianjinRetest = school.id === 'tianjin-art' && /复试地点\s*[:：]\s*天津美术学院及天津市内指定考点/.test(body)
+  const lines = body.replace(/(逾期不予补报[，,])\s*\r?\n\s*(?=考生也不得再修改报名信息[）)])/g, '$1')
+    .split(/\r?\n/).filter(line => line.trim())
+  for (let index = 0; index < lines.length; index += 1) {
+    const label = lines[index].normalize('NFKC').trim().replace(/^(?:[一二三四五六七八九十\d]+[.、]|[(][一二三四五六七八九十\d]+[)])\s*/u, '')
+    const heading = label.match(DETAIL_LABEL)
+    if (heading && !label.slice(heading[0].length).trim() && /^\s*202[67]\s*年/.test(lines[index + 1] || '')) {
+      lines[index] += ' ' + lines[index + 1]
+      lines.splice(index + 1, 1)
+    }
+  }
+  for (const raw of lines) {
+    // Strip circled list numbers before NFKC turns ③初试 into 3初试.
+    const sourceLine = raw.replace(/^\s*[①-⑳]\s*/u, '').normalize('NFKC').replace(/\s+/g, ' ').trim()
     if (!sourceLine) continue
-    const line = sourceLine.replace(/^(?:[一二三四五六七八九十\d]+[.、]|[(][一二三四五六七八九十\d]+[)])\s*/u, '')
+    let line = sourceLine.replace(/^(?:[一二三四五六七八九十\d]+[.、]|[(][一二三四五六七八九十\d]+[)])\s*/u, '')
+    // A section like "(一)线上考试" supplies the mode of the following dated line.
+    // Keep its phase separate from "(二)现场考试", even when both say 考试日期.
+    if (/^(线上考试|现场考试)$/.test(sectionRound) && /^考试(?:日期|时间)/.test(line)) {
+      line = sectionRound + line.slice(2)
+    }
+    if (sectionRound === '初选' && roundMode && /^正式考试时间/.test(line)) {
+      line = roundMode + '初试' + line.slice(4)
+    }
     const heading = line.match(DETAIL_LABEL)
     if (!heading && /^[一二三四五六七八九十]+[.、]/u.test(sourceLine)) {
       sectionExcluded = FATAL_CONTEXT.test(line)
+      sectionRound = ''
+      roundMode = ''
       subsectionExcluded = false
       nearExcluded = 0
       continue
     }
     if (!heading && /^\([一二三四五六七八九十]+\)/u.test(sourceLine)) {
       subsectionExcluded = FATAL_CONTEXT.test(line)
+      sectionRound = line.match(/^(初选|初试|复试|三试|终试|线上考试|现场考试)$/)?.[1] || ''
+      roundMode = ''
       nearExcluded = 0
       continue
     }
     if (!heading) {
-      nearExcluded = FATAL_CONTEXT.test(line) && line.length <= 70 ? 2 : Math.max(0, nearExcluded - 1)
+      if (sectionRound === '初选' && /^初选形式[:：]\s*(网络远程|线上)考试[。.]?$/.test(line)) roundMode = '线上'
+      if (sectionRound && /^考试方式\s*[:：]/.test(line)) {
+        roundMode = line.match(/^考试方式\s*[:：]\s*(网络远程|线上|现场|线下)考试[。.]/)?.[1] || ''
+      }
+      // A self-contained test/mock date is not a warning about the following formal round.
+      const practice = /^(?:在线测试|模拟考试)(?:日期|时间)\s*[:：]\s*20\d{2}年\d{1,2}月\d{1,2}日[。.]?$/.test(line) ||
+        (sectionRound && /^所有考生须在正式考试前按要求参加在线测试和模拟考试[，,][^0-9。]+责任由考生自负。$/.test(line))
+      nearExcluded = !practice && FATAL_CONTEXT.test(line) && line.length <= 70 ? 2 : Math.max(0, nearExcluded - 1)
       continue
     }
+    if (school.id === 'tianjin-art' && /^一、报名时间/.test(sourceLine) &&
+        /本科招生线上初选报名公告/.test(notice.title) && /港澳\s*台侨联招考生同时报名/.test(body)) nearExcluded = 0
     if (sectionExcluded || subsectionExcluded || nearExcluded || FATAL_CONTEXT.test(line)) continue
     const label = heading[1].replace(/\s+/g, '')
-    const phase = phaseOf(label)
+    const phase = sectionRound === label && label === '线上考试' ? '初试'
+      : sectionRound === label && label === '现场考试' ? '复试' : phaseOf(label)
     const dates = parseDateSlot(line.slice(heading[0].length))
     if (!dates) {
       conflicting.add(phase)
       continue
     }
     const existing = candidates.get(phase)
-    const type = eventType(label)
+    const type = label === '复试' && sectionRound === '复试' && tianjinRetest
+      ? 'offline' : eventType(label === sectionRound ? roundMode + label : label)
     if (type !== 'registration' && dates.start < '2027-01-01') continue
     if (existing && (existing.start !== dates.start || existing.end !== dates.end || (existing.time || '') !== dates.time || existing.type !== type)) {
       conflicting.add(phase)
@@ -176,11 +223,73 @@ export function extractSchedules(body, school, notice) {
       sourceTitle: notice.title
     }
     if (dates.time) item.time = dates.time
+    if (sectionRound === '初选' && label === '线上初试' && /^\d\d:\d\d$/.test(dates.time)) item.time += ' 开始'
     if (dates.notes) item.notes = dates.notes
     if (notice.publishedAt) item.publishedAt = notice.publishedAt
     candidates.set(phase, item)
   }
   return [...candidates].filter(([phase]) => !conflicting.has(phase)).map(([, item]) => item)
+}
+
+// Only explicit official HTML table headers identify a schedule. Preserve the
+// category and rowspans so art and calligraphy dates never overwrite each other.
+export function extractTableSchedules(html, school, notice) {
+  if (!isCurrentNotice(notice.title) || !SCHEDULE_TITLE.test(notice.title)) return []
+  const events = []
+  for (const table of html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)) {
+    if (/往年|原定|暂定|拟定|港澳|华侨|研究生|202[0-6]年/.test(htmlText(table[1]))) continue
+    const rows = [], spans = []
+    for (const row of table[1].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
+      const values = []
+      for (let col = 0; col < spans.length; col += 1) {
+        if (spans[col]?.left) { values[col] = spans[col].text; spans[col].left -= 1 }
+      }
+      let col = 0
+      for (const cell of row[1].matchAll(/<t[dh]\b([^>]*)>([\s\S]*?)<\/t[dh]>/gi)) {
+        while (values[col] !== undefined) col += 1
+        const text = htmlText(cell[2]).replace(/\s+/g, ' ').trim()
+        const height = Number(cell[1].match(/rowspan\s*=\s*["']?(\d+)/i)?.[1] || 1)
+        const width = Number(cell[1].match(/colspan\s*=\s*["']?(\d+)/i)?.[1] || 1)
+        if (height > 32 || width > 16 || col + width > 20) return []
+        for (let n = 0; n < width; n += 1) {
+          values[col] = text
+          if (height > 1) spans[col] = {text, left: height - 1}
+          col += 1
+        }
+      }
+      rows.push(values)
+      if (rows.length > 100) return []
+    }
+    const head = rows[0] || []
+    const categoryCol = head.findIndex(x => x === '类别')
+    const phaseCol = head.findIndex(x => x === '阶段')
+    const examCol = head.findIndex(x => x === '考试时间')
+    const registrationCol = head.findIndex(x => x === '报名时间')
+    if (categoryCol < 0 || (registrationCol < 0 && (phaseCol < 0 || examCol < 0))) continue
+    for (const row of rows.slice(1)) {
+      const category = row[categoryCol]
+      if (!['美术与设计类', '书法类'].includes(category)) continue
+      const phase = registrationCol >= 0 ? '初试报名' : (row[phaseCol] || '').replace(/\s+/g, '')
+      const type = registrationCol >= 0 ? 'registration' : phase === '网络初试' ? 'online' : phase === '现场复试' ? 'offline' : ''
+      if (!type) continue
+      const raw = row[registrationCol >= 0 ? registrationCol : examCol] || ''
+      const list = raw.match(/^(\d{1,2})月(\d{1,2})、(\d{1,2})日$/)
+      const slots = list ? [`${list[1]}月${list[2]}日`, `${list[1]}月${list[3]}日`] : [raw]
+      for (const [index, text] of slots.entries()) {
+        const dates = parseDateSlot(/^\d{1,2}月/.test(text) ? '2027年' + text : text)
+        if (!dates || dates.start < '2027-01-01') continue
+        const title = `${category} · ${phase}`
+        const id = eventId(school.id, title + (list ? '|' + dates.start : ''))
+        const event = {id, schoolId: school.id, type, title, start: dates.start, end: dates.end,
+          sourceUrl: notice.url, sourceTitle: notice.title, publishedAt: notice.publishedAt}
+        if (dates.time) event.time = dates.time
+        const place = row[head.findIndex(x => x === '考点')]
+        if (place) event.location = place
+        if (!events.some(x => x.id === id)) events.push(event)
+      }
+    }
+  }
+  return events
 }
 
 function officialUrl(value, allowedHosts, base) {
@@ -211,7 +320,23 @@ export function identifySupplement(value, schools, watch = {}) {
   return matches[0]
 }
 
+// Avoid dozens of simultaneous connections from one runner, particularly
+// when an admission office posts several documents at once.
+const waitingReads = []
+let activeReads = 0
 async function incoming(url, allowedHosts, maxBytes, form) {
+  if (activeReads >= 6) await new Promise(resolve => waitingReads.push(resolve))
+  else activeReads++
+  try {
+    return await readDocument(url, allowedHosts, maxBytes, form)
+  } finally {
+    const pending = waitingReads.shift()
+    if (pending) pending()
+    else activeReads--
+  }
+}
+
+async function readDocument(url, allowedHosts, maxBytes, form) {
   let next = officialUrl(url, allowedHosts)
   if (!next) throw new UnsafeNoticeLink('链接超出院校官方 HTTPS 来源')
   for (let redirect = 0; redirect <= 3; redirect += 1) {
@@ -260,7 +385,14 @@ function articleTitle(html) {
   return htmlText(title).replace(/\s+/g, ' ').trim()
 }
 
-function publicationDate(body) {
+function publicationDate(body, html = '', address = '') {
+  if (address.startsWith('https://www.cafa.edu.cn/')) {
+    const stamp = body.match(/来源\s*[:：]\s*cafa\.edu\.cn\s*时间\s*[:：]\s*(202[67])\.(\d{1,2})\.(\d{1,2})/)
+    if (stamp) return dateKey(stamp[1],stamp[2],stamp[3])
+  }
+  const cms = address.startsWith('https://zsbgs.tjarts.edu.cn/') &&
+    html.match(/<span\b[^>]*\bclass=["']timestyle\d+["'][^>]*>\s*(202[67])-(\d\d)-(\d\d)\s+\d\d:\d\d\s*<\/span>/i)
+  if (cms) return dateKey(cms[1],cms[2],cms[3])
   const match = body.normalize('NFKC').match(/(?:发布时间|发布日期|更新日期)\s*[:：]?\s*(20\d{2})[年./-]\s*(\d{1,2})[月./-]\s*(\d{1,2})/)
   return match ? dateKey(match[1], match[2], match[3]) : ''
 }
@@ -357,24 +489,32 @@ function screenDocument(document, notice, allowedHosts) {
       .slice(0, 15).filter(match => !/<a\b/i.test(match[1])).map(match => htmlText(match[1]))
     const title = directNoticeTitle(primaryTitle ? [primaryTitle] : headings)
     return {
-      body,
+      body, html,
       title,
-      publishedAt: publicationDate(body),
+      publishedAt: publicationDate(body, html, document.url),
       attachments: scheduleAttachments(html, document.url, allowedHosts)
     }
   }
   if (!/2027\s*年/.test(typeTitle) && !/2027\s*年/.test(body.slice(0, 7000))) throw new Error('原文招生年度待核对')
   return {
-    body,
+    body, html,
     title: isCurrentNotice(typeTitle) ? typeTitle : notice.title,
-    publishedAt: publicationDate(body),
+    publishedAt: publicationDate(body, html, document.url),
     attachments: scheduleAttachments(html, document.url, allowedHosts)
   }
 }
 
 function scheduleAttachments(html, base, allowedHosts) {
-  return pageLinks(html, base, allowedHosts).filter(link =>
-    /\.pdf(?:\?|$)/i.test(link.url) && /简章|通知|安排/.test(link.title)).slice(0, 2)
+  const files = new Map()
+  // VSB embeds the original prospectus via a literal PDF URL. Never run page scripts.
+  for (const m of html.matchAll(/\bshowVsbpdfIframe\s*\(\s*(["'])([^"'\\\r\n]+\.pdf)\1\s*,/gi)) {
+    const url = officialUrl(m[2], allowedHosts, base)
+    if (url && new URL(url).origin === new URL(base).origin && files.size < 2) files.set(url,{url, embedded:true})
+  }
+  for (const link of pageLinks(html, base, allowedHosts)) {
+    if (!files.has(link.url) && /\.pdf(?:\?|$)/i.test(link.url) && /简章|通知|安排/.test(link.title)) files.set(link.url,link)
+  }
+  return [...files.values()].slice(0,2)
 }
 
 function pageLinks(html, base, allowedHosts) {
@@ -399,12 +539,21 @@ async function readSchoolNotice(school, notice, allowedHosts, review) {
   const read = dynamic || screenDocument(doc, notice, allowedHosts)
   const verified = { url: doc?.url || notice.url, title: read.title, publishedAt: read.publishedAt || notice.publishedAt }
   let entries = extractSchedules(read.body, school, verified)
+  if (read.html) entries = entries.concat(extractTableSchedules(read.html, school, verified))
   for (const attachment of read.attachments) {
     try {
       const file = await incoming(attachment.url, allowedHosts, MAX_DOCUMENT_BYTES)
       // The verified official article supplies the title for its attached announcement.
       const attached = screenDocument(file, verified, allowedHosts)
-      entries = entries.concat(extractSchedules(attached.body, school, { ...verified, url: file.url }))
+      if (attachment.embedded) {
+        if (file.bytes.subarray(0,5).toString() !== '%PDF-') throw new Error('内嵌公告附件格式异常')
+        const heading = attached.body.slice(0,1500).split(/\r?\n/).slice(0,6).map(s => s.replace(/\s/g,''))
+          .find(s => s.includes('2027年') && s.includes(school.name))
+        if (!heading || !isCurrentNotice(heading) || !verified.title.replace(/\s/g,'').includes(heading)) {
+          throw new Error('内嵌附件与公告标题不一致')
+        }
+      }
+      entries = entries.concat(extractSchedules(attached.body, school, attachment.embedded ? verified : { ...verified, url: file.url }))
     } catch (error) {
       review.push({ schoolId: school.id, url: attachment.url, reason: error.message })
     }
@@ -473,7 +622,7 @@ async function lookupSchool(school, watchUrls, radar, review, excludedUrls = new
 }
 
 function sameEvent(left, right) {
-  return left.start === right.start && left.end === right.end && (left.time || '') === (right.time || '') && left.type === right.type
+  return left.start === right.start && (left.end || left.start) === (right.end || right.start) && (left.time || '') === (right.time || '') && left.type === right.type
 }
 
 export function mergeScheduleEvents(previous, current, review, holds = []) {
@@ -486,7 +635,13 @@ export function mergeScheduleEvents(previous, current, review, holds = []) {
   const safe = new Map(previous.map(event => [event.id, event]))
   for (const [id, changes] of groups) {
     const existing = safe.get(id)
-    const options = existing ? [...changes, existing] : changes
+    // A date without a clock is not a conflicting clock. Keep the reviewed
+    // image time only for an otherwise identical statement of the same day.
+    const options = existing ? [...changes.map(event =>
+      existing.time && !event.time && existing.sourceUrl === event.sourceUrl &&
+      existing.publishedAt && existing.publishedAt === event.publishedAt &&
+      !UPDATE_TITLE.test(event.sourceTitle) && sameEvent({...existing,time:''}, event)
+        ? existing : event), existing] : changes
     const newest = options.sort((left, right) => (right.publishedAt || '').localeCompare(left.publishedAt || ''))[0]
     const ambiguous = options.some(option => !sameEvent(option, newest) &&
       (!newest.publishedAt || !option.publishedAt || newest.publishedAt === option.publishedAt ||
@@ -499,6 +654,12 @@ export function mergeScheduleEvents(previous, current, review, holds = []) {
       }
       continue
     }
+    // Retain reviewed subject times and scope when a text-only scan sees
+    // the same date but lacks the image table or other existing detail.
+    if (existing && existing.publishedAt && existing.publishedAt === newest.publishedAt &&
+        existing.type === newest.type && existing.start === newest.start && existing.end === newest.end &&
+        !UPDATE_TITLE.test(newest.sourceTitle) && (existing.notes || existing.location) &&
+        existing.time === newest.time) continue
     safe.set(id, newest)
   }
   for (const hold of holds) {

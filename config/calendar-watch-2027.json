@@ -1,7 +1,12 @@
 {
   "beijing-film": ["https://bkbm.bfa.edu.cn/"],
-  "cuc": ["https://zhaosheng.cuc.edu.cn/"],
+  "cuc": ["https://zhaosheng.cuc.edu.cn/", "https://zhaosheng.cuc.edu.cn/zsjz/list.htm"],
   "cafa": ["https://www.cafa.edu.cn/sp/zs/?ci=802"],
   "minzu": ["https://zb.muc.edu.cn/content/zs/ysl/index.htm"],
-  "tsinghua-art": ["https://www.admissions.tsinghua.edu.cn/gnxs/ysl_msxy_.htm"]
+  "tsinghua-art": ["https://www.admissions.tsinghua.edu.cn/gnxs/ysl_msxy_.htm"],
+  "caa": ["https://zb.caa.edu.cn/bkzs/zsjz.htm"],
+  "xian-art": ["https://zhshch.xafa.edu.cn/bkszs1/zsjz.htm"],
+  "jingdezhen": ["https://zs.jcu.edu.cn/bkszs/zsjz.htm"],
+  "beijing-printing": ["https://zhaosheng.bigc.edu.cn/yzzs/yzzsjz/index.htm", "https://zhaosheng.bigc.edu.cn/yzzs/yzxkbm/index.htm"],
+  "beijing-fashion": ["https://bkzs.bift.edu.cn/zszc/index.htm"]
 }

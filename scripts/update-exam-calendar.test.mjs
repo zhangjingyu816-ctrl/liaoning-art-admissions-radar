@@ -159,3 +159,62 @@ test('does not follow a redirect away from the approved official host', async t 
   assert.equal(requests, 1)
   assert.equal(review.length, 1)
 })
+test('split headings, independent online and onsite slots and a reviewed image time', () => {
+  const source = {...notice,title:'中央美术学院2027年本科招生简章'}
+  const academy = {id:'cafa'}
+  const found = extractSchedules([
+    '（一）报名时间','2027年1月1日10:00至2027年1月5日17:00（逾期不予补报）',
+    '四、考试事项','（一）线上考试','考试日期：2027年1月13日。',
+    '（二）现场考试','考试日期：2027年2月28日，考试地点及考场安排于考试前另行通知。'
+  ].join('\n'),academy,source)
+  assert.deepEqual(found.map(e => [e.type,e.start]),[
+    ['registration','2027-01-01'],['online','2027-01-13'],['offline','2027-02-28']])
+  const reviewed = {...found[1],time:'08:30–10:30',notes:'适用专业及科目见简章'}
+  const audit = []
+  assert.deepEqual(mergeScheduleEvents([reviewed],[found[1]],audit),[reviewed])
+  assert.equal(audit.length,0)
+  mergeScheduleEvents([reviewed],[{...found[1],time:'10:00'}],audit)
+  assert.equal(audit.length,1)
+})
+
+test('embedded brochure layout distinguishes preliminary selection from practice and verifies weekdays', () => {
+  const academy = {id:'tianjin-art'}
+  const source = {...notice,title:'天津美术学院2027年本科招生简章'}
+  const found = extractSchedules([
+    '（一）初选','初选形式：网络远程考试','模拟考试时间：2027年1月10日（周日）13:00（第一场）',
+    '2027 年 1 月 11 日（周一）13:00（第二场）','2027年1月11日（周一）18:00（第三场）',
+    '正式考试时间：2027年1月12日（周二）13:00（具体时间安排详见官网公告）',
+    '（二）复试','复试时间：2027年2 月27日（周六）','复试地点：天津美术学院及天津市内指定考点'
+  ].join('\n'),academy,source)
+  assert.deepEqual(found.map(e=>[e.type,e.start]),[['online','2027-01-12'],['offline','2027-02-27']])
+  assert.equal(found[0].time,'13:00 开始')
+  const [registration]=extractSchedules('一、报名时间\n2026年12 月31 日10:00-2027年 1 月8 日17:00（逾期不予补报，\n考生也不得再修改报名信息）',academy,
+    {...source,title:'天津美术学院2027年本科招生线上初选报名公告'})
+  assert.equal(registration.end,'2027-01-08')
+  for(const s of ['复试时间：2027年2月27日（周二）','复试时间：2027年2月27日（暂定）','初试时间：2027年1月17日（或18日）','模拟考试时间：2027年1月17日']) {
+    assert.deepEqual(extractSchedules(s,academy,source),[])
+  }
+})
+
+test('distinguishes two sessions on the same day from multiple possible days', () => {
+  const entries=extractSchedules('网络初试时间：2027年1月17日（区分上下午两个场次）。',school,notice)
+  assert.equal(entries.length,1)
+  assert.equal(entries[0].start,'2027-01-17')
+  assert.equal(entries[0].type,'online')
+  assert.equal(entries[0].notes,'区分上下午两个场次')
+})
+
+test('the embedded viewer only reads literal same-origin PDF references',async t=>{
+  const seen=[]
+  t.mock.method(globalThis,'fetch',async url=>{
+    seen.push(url)
+    return new Response('<title>天津美术学院2027年本科招生简章</title><span class="timestyle001">2026-12-30 17:10</span>' +
+      '<script>showVsbpdfIframe("https://outside.example/1.pdf","100%");showVsbpdfIframe("/source.pdf","100%");</script>',
+      {headers:{'content-type':'text/html'}})
+  })
+  const url='https://zsbgs.tjarts.edu.cn/info/1003/3334.htm'
+  const result=await processSupplement({id:'tianjin-art',name:'天津美术学院'},{url},new Set(['zsbgs.tjarts.edu.cn']),[])
+  assert.deepEqual(seen,[url,'https://zsbgs.tjarts.edu.cn/source.pdf'])
+  assert.equal(result.notice.publishedAt,'2026-12-30')
+  assert.deepEqual(result.notice.entries,[])
+})
